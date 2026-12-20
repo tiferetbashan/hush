@@ -238,6 +238,8 @@ img, svg, canvas { display: block; }
 .meter .val small { font-family: var(--f-read); font-size: 14px; color: var(--signal); margin-left: 4px; }
 .meter .bars { display: flex; gap: 3px; align-items: flex-end; height: 22px; }
 .meter .bars i { width: 4px; background: var(--foam-40); transition: height 0.12s linear, background var(--d-fast); }
+.meter .what { font-size: 13px; color: var(--foam-70); direction: rtl; }
+.meter.on-light .what { color: var(--chamber); }
 .meter .hint { font-size: 13px; color: var(--foam-70); direction: rtl; transition: opacity var(--d-base); }
 .meter.zero .bars i { background: var(--signal); }
 /* בטלפון אין מקום פנוי בפינה שלא יעלה על טקסט: הדציבלים עוברים לפרק בהדר */
@@ -334,6 +336,12 @@ section { position: relative; }
 .how .note .dot { position: absolute; width: 10px; height: 10px; background: var(--signal); border-radius: 50%; }
 .how .note:hover { transform: translateY(-6px); border-color: var(--signal); }
 .how .hint { position: absolute; bottom: 14px; inset-inline-start: 18px; font-size: 13px; color: var(--foam-70); }
+.how .hint-touch { display: none; }
+@media (hover: none) {
+  .how .hint { display: none; }
+  .how .hint-touch { display: block; position: absolute; bottom: 14px; inset-inline-start: 18px; font-size: 13px; color: var(--foam-70); pointer-events: none; }
+}
+@media (hover: none) and (max-width: 900px) { .how .hint-touch { bottom: auto; top: 172px; } }
 .how .more { margin-top: var(--s-group); display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
 @media (max-width: 900px) {
   .how .top { grid-template-columns: 1fr; }
@@ -423,6 +431,16 @@ section { position: relative; }
 .roadmap .stop .y { font-family: var(--f-shout); font-weight: 700; font-size: clamp(88px, 9vw, 140px); line-height: 0.8; }
 .roadmap .stop p { margin: 0; font-size: 18px; line-height: 1.4; }
 @media (hover: hover) { .roadmap .stop:hover { transform: translateY(-14px); } }
+/* הכרזה על הגלילה לצד: מונה תחנות ורמז. מוצג רק כשהציר באמת זז (מחשב, עם תנועה) */
+.roadmap .rail-hud { display: none; }
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .roadmap .rail-hud { display: flex; align-items: baseline; gap: 18px; width: 100%; font-size: 15px; color: var(--foam-70); }
+  .roadmap .rail-hud .mono { color: var(--signal); font-size: 14px; }
+  .roadmap .rail-hud .go { transition: opacity var(--d-base); }
+  .roadmap .rail-hud .go b { color: var(--signal); display: inline-block; animation: nudge 1.6s var(--ease-settle) infinite; }
+  .roadmap .rail-hud.done .go { opacity: 0; }
+}
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(-6px); } }
 @media (max-width: 767px), (prefers-reduced-motion: reduce) {
   .roadmap .pin { min-height: 0; padding-block: var(--s-out); }
   .roadmap .rail { width: auto; flex-direction: column; padding-top: 0; }
@@ -463,8 +481,14 @@ section { position: relative; }
   .team .card:hover { transform: translateY(-14px); }
   .team .card:hover .photo::after { opacity: 1; }
 }
-.team .advisors { margin-top: var(--s-group); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-.team .advisors span.slot { border: 1px dashed var(--foam-40); border-radius: var(--r-tag); padding: 6px 12px; font-size: 14px; color: var(--foam-70); }
+/* נקודות לשורת הצוות בטלפון: כמה כרטיסים יש ואיפה אנחנו */
+.team .dots { display: none; }
+@media (max-width: 900px) {
+  .team .dots { display: flex; justify-content: center; gap: 4px; margin-top: 6px; }
+  .team .dots button { width: 32px; height: 32px; display: grid; place-items: center; padding: 0; background: none; border: 0; cursor: pointer; }
+  .team .dots button::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--foam-40); transition: width var(--d-base) var(--ease-settle), background var(--d-fast); }
+  .team .dots button[aria-current="true"]::before { width: 22px; border-radius: 4px; background: var(--signal); }
+}
 @media (max-width: 900px) {
   /* בטלפון: שורה אחת שגוללים לצד, במקום שלושה מסכים של משבצות */
   .team .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; margin-inline: calc(var(--s-in) * -1); padding-inline: var(--s-in); scroll-padding-inline: var(--s-in); scrollbar-width: thin; }
@@ -502,6 +526,15 @@ section { position: relative; }
 .form .status { font-size: 14px; color: var(--error); min-height: 1.3em; margin: 0; }
 @media (max-width: 900px) { .round .grid { grid-template-columns: 1fr; } .form .actions .btn { width: 100%; } }
 .field label .opt { font-weight: 400; color: var(--foam-70); }
+/* כפתור הפגישה: מעתיק את הכתובת, ומתחתיו שורה עם הכתובת וקישור למייל */
+.meet { display: inline-grid; gap: 6px; }
+.meet-status { font-size: 14px; color: var(--foam-70); min-height: 0; }
+.meet-status:empty { display: none; }
+.meet-status b { color: var(--foam); font-weight: 500; }
+.meet-status a { color: var(--signal); }
+.form .actions .meet { flex: 0 1 auto; }
+@media (max-width: 900px) { .form .actions .meet { width: 100%; } }
+.form.in-drawer .actions .meet { width: 100%; }
 
 /* ============ מגירת המצגת ============ */
 dialog.deck {
@@ -538,6 +571,7 @@ dialog.deck::backdrop { background: rgb(7 13 22 / 0.7); backdrop-filter: blur(4p
 .site-footer a { text-decoration: none; position: relative; }
 .site-footer a::after { content: ""; position: absolute; inset-inline: 0; bottom: -3px; height: 1.5px; background: var(--signal); transform: scaleX(0); transition: transform var(--d-base) var(--ease-settle); }
 .site-footer a:hover::after { transform: scaleX(1); }
+.site-footer a.accent-link { color: var(--signal); font-weight: 700; }
 .site-footer .demo { margin: 14px 0 0; font-size: 14px; color: var(--foam-70); }
 .site-footer .cut { font-family: var(--f-shout); font-weight: 700; font-size: 34vw; line-height: 0.7; letter-spacing: 0.04em; direction: ltr; text-align: center; margin: 3vw 0 -9vw; color: var(--chamber-lit); user-select: none; }
 
@@ -562,6 +596,20 @@ dialog.deck::backdrop { background: rgb(7 13 22 / 0.7); backdrop-filter: blur(4p
 .tech-compare thead th { font-size: 14px; color: var(--foam-70); font-weight: 700; }
 .tech-compare tbody th { font-weight: 700; }
 .tech-compare .us { color: var(--signal); font-weight: 700; background: rgb(242 194 48 / 0.06); }
+/* תוכן העניינים של עמוד הטכנולוגיה: נדבק מתחת להדר */
+.toc { position: sticky; top: var(--header-h); z-index: 20; background: rgb(14 26 43 / 0.92); backdrop-filter: blur(10px); border-block: 1px solid var(--foam-12); }
+.toc ul { list-style: none; margin: 0 auto; padding: 0 var(--s-in); max-width: var(--max, 1440px); display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.toc a { display: flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 12px; white-space: nowrap; text-decoration: none; color: var(--foam-70); font-size: 15px; position: relative; transition: color var(--d-fast); }
+.toc a b { font-family: var(--f-read); font-weight: 500; font-size: 12px; color: var(--signal); }
+.toc a::after { content: ""; position: absolute; inset-inline: 12px; bottom: 8px; height: 1.5px; background: var(--signal); transform: scaleX(0); transition: transform var(--d-base) var(--ease-settle); }
+.toc a:hover { color: var(--foam); }
+.toc a:hover::after { transform: scaleX(1); }
+@media (max-width: 480px) {
+  .toc ul { gap: 0; justify-content: space-between; padding-inline: 8px; }
+  .toc a { padding: 0 8px; font-size: 14px; gap: 5px; }
+  .toc a::after { inset-inline: 8px; }
+}
+.tech section[id] { scroll-margin-top: calc(var(--header-h) + 50px); }
 .tech-two { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-out) clamp(32px, 6vw, 96px); }
 .patents { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 14px; font-size: 18px; }
 .patents li::marker { color: var(--signal); font-family: var(--f-read); }

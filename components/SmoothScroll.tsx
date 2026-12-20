@@ -66,9 +66,14 @@ function HashLanding() {
   return null;
 }
 
+/**
+ * קפיצה לעוגן לוקחת שנייה אחת, בלי קשר למרחק. עם lerp בלבד, קפיצה של 11 אלף פיקסלים זחלה כמעט 2 שניות.
+ */
+const easeInOut = (t: number) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
+
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   return (
-    <ReactLenis root options={{ lerp: 0.09, smoothWheel: true, syncTouch: false, autoRaf: false, anchors: { offset: 0 } }}>
+    <ReactLenis root options={{ lerp: 0.09, smoothWheel: true, syncTouch: false, autoRaf: false, anchors: { offset: 0, duration: 1, easing: easeInOut } }}>
       <LenisGsapBridge />
       <HashLanding />
       {children}

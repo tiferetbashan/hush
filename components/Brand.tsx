@@ -58,7 +58,8 @@ export function CarSvg({ air = true, field = false, label = true, className }: {
       {label && (
         <g fontFamily="var(--f-read)" fontSize="7" style={{ fill: "var(--signal)" }} direction="ltr">
           <line x1="372" y1="98" x2="372" y2="111" style={{ stroke: "var(--signal)" }} strokeWidth=".7" />
-          <text x="376" y="107">14 mm</text>
+          {/* משמאל לקו המידה, בתוך השרטוט: בטלפון צר הוא נחתך בקצה המסך */}
+          <text x="368" y="107" textAnchor="end">14 mm</text>
         </g>
       )}
     </svg>

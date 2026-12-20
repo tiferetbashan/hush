@@ -22,6 +22,7 @@ export default function SilenceMeter() {
     if (!anchors.length) return;
     const light = document.getElementById("market");
     const last = document.getElementById("round");
+    const rail = document.getElementById("roadmap");
     let bump = 0;
     let shown = -1;
     let lastX = 0, lastY = 0, lastT = 0;
@@ -61,7 +62,9 @@ export default function SilenceMeter() {
       }
       if (hint.current) hint.current.style.opacity = window.scrollY > 200 ? "0" : "1";
       // הגענו לאפס באזור הסבב: המד נעלם (השקט הושג), וגם לא עולה על הטופס
-      if (last && root.current) root.current.classList.toggle("rest", last.getBoundingClientRect().top < window.innerHeight * 0.55);
+      // וגם בזמן שמפת הדרכים נעוצה: הכרטיסים עוברים בפינה שלו
+      const pinned = rail ? (() => { const r = rail.getBoundingClientRect(); return r.top < 1 && r.bottom > window.innerHeight - 1; })() : false;
+      if (last && root.current) root.current.classList.toggle("rest", pinned || last.getBoundingClientRect().top < window.innerHeight * 0.55);
       // מעל אזור בהיר (השוק) המד מתהפך לכהה
       if (light && root.current) {
         const m = root.current.getBoundingClientRect();
@@ -118,6 +121,8 @@ export default function SilenceMeter() {
       <span className="bars" ref={bars} aria-hidden="true">
         {Array.from({ length: 8 }, (_, i) => <i key={i} style={{ height: "60%" }} />)}
       </span>
+      {/* תווית קבועה: גם מי שגלל מהר מבין מה המספר בפינה */}
+      <span className="what">רעש בעמוד</span>
       <span className="hint" ref={hint}>גללו כדי להשתיק ↓</span>
     </div>
   );

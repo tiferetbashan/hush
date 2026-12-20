@@ -14,6 +14,7 @@ export default function Footer() {
           </div>
           <nav aria-label="קישורים">
             <ul>
+              <li><Link href="/#round" className="accent-link" data-deck>לבקש את המצגת ←</Link></li>
               <li><Link href="/technology">הטכנולוגיה</Link></li>
               <li><Link href="/accessibility">הצהרת נגישות</Link></li>
               <li><Link href="/privacy">פרטיות</Link></li>

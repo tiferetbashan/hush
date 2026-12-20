@@ -1,10 +1,10 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
+import MeetButton from "@/components/MeetButton";
 import { CarSvg } from "@/components/Brand";
-import { site } from "@/lib/content";
 
-export const metadata: Metadata = { title: "המצגת בדרך", alternates: { canonical: "/thanks" } };
+export const metadata: Metadata = { title: "קיבלנו את הבקשה", alternates: { canonical: "/thanks" } };
 
 export default function Thanks() {
   return (
@@ -15,11 +15,12 @@ export default function Thanks() {
           <h1 className="giant" style={{ margin: "16px 0 0", fontSize: "min(30vw, 40svh)" }}>
             0<span className="accent mono" style={{ fontSize: "0.12em", marginInlineStart: 10 }}>dB</span>
           </h1>
-          <p>המצגת בדרך למייל. נחזור אליכם תוך יומיים.</p>
-          <p className="micro" style={{ fontSize: 14 }}>זה אתר הדגמה, ולכן בפועל לא נשלח שום מייל.</p>
+          {/* לא מבטיחים מייל שלא יגיע: באתר הדגמה אומרים את זה כבר במשפט הראשי */}
+          <p>הבקשה התקבלה. באתר אמיתי המצגת הייתה עכשיו בדרך למייל שלכם.</p>
+          <p className="micro" style={{ fontSize: 14 }}>זה אתר הדגמה של חברה בדיונית: שום מייל לא נשלח ושום פרט לא נשמר.</p>
           <div className="actions">
-            <a className="btn" href={`mailto:${site.email}`}>לקבוע פגישה עכשיו <span className="arr" aria-hidden="true">←</span></a>
-            <Link className="btn ghost" href="/">חזרה לסיפור</Link>
+            <MeetButton label="לקבוע פגישה של 20 דקות" className="btn" />
+            <Link className="btn ghost" href="/technology">בינתיים: איך היא מרחפת</Link>
           </div>
         </div>
         {/* המכונית חונה: על המסלול, קו האוויר כבוי */}

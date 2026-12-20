@@ -1,7 +1,7 @@
 "use client";
 import { useId, useState } from "react";
 import { useRouter } from "next/navigation";
-import { site } from "@/lib/content";
+import MeetButton from "@/components/MeetButton";
 
 type Field = "name" | "email" | "fund";
 const LABELS: Record<Field, string> = { name: "שם מלא", email: "אימייל של הקרן", fund: "שם הקרן" };
@@ -84,9 +84,7 @@ export default function DeckForm({ title, headingLevel = 3, onDone, className = 
         <button className="btn" type="submit" disabled={busy} data-cta="deck">
           {busy ? "שולחים…" : "לשלוח לי את המצגת"} <span className="arr" aria-hidden="true">←</span>
         </button>
-        <a className="btn ghost" href={`mailto:${site.email}?subject=${encodeURIComponent("פגישה של 20 דקות")}`}>
-          לקבוע פגישה של 20 דקות
-        </a>
+        <MeetButton />
       </div>
       <p className="fine">אתר הדגמה: הטופס לא שולח ולא שומר שום פרט. באתר אמיתי יגיע מייל אחד עם המצגת, בלי רשימות תפוצה.</p>
     </form>

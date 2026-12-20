@@ -52,6 +52,16 @@ export default function Header() {
   }, [open]);
 
   const link = (id: string) => (home ? `#${id}` : `/#${id}`);
+
+  // אחרי הקפיצה, הפוקוס עובר לכותרת האזור: מי שמנווט במקלדת ממשיך משם ולא מההדר
+  const focusAfterJump = (id: string) => {
+    window.setTimeout(() => {
+      const h = document.getElementById(id)?.querySelector<HTMLElement>("h1, h2");
+      if (!h) return;
+      if (!h.hasAttribute("tabindex")) h.setAttribute("tabindex", "-1");
+      h.focus({ preventScroll: true });
+    }, home ? 1100 : 1600);
+  };
   const current = home ? nav.find((c) => c.id === groupOf(active)) : undefined;
 
   return (
@@ -83,7 +93,7 @@ export default function Header() {
                 href={link(c.id)}
                 aria-current={current?.id === c.id ? "true" : undefined}
                 aria-label={`${c.label}, ${c.db} דציבל`}
-                onClick={() => setOpen(false)}
+                onClick={() => { setOpen(false); focusAfterJump(c.id); }}
               >
                 <b className="mono">{c.db}</b>
                 <span>{c.label}</span>

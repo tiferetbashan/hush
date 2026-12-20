@@ -75,8 +75,19 @@ export default function How() {
       }
     };
 
+    // בטלפון ובטאבלט אין עכבר: המגנט מסתובב לבד סביב הגחון, ונגיעה מזיזה אותו לאצבע לרגע
+    const touchOnly = !window.matchMedia("(hover: hover)").matches;
+    let held = 0;
+    let t0 = performance.now();
+    const orbit = (now: number) => {
+      const t = (now - t0) / 1000;
+      target = { x: w / 2 + Math.cos(t * 0.7) * w * 0.32, y: h / 2 + Math.sin(t * 1.1) * h * 0.3, s: 1 };
+    };
+
     const loop = () => {
       if (!visible) return;
+      const now = performance.now();
+      if (touchOnly && now > held) orbit(now);
       mouse.x += (target.x - mouse.x) * 0.18;
       mouse.y += (target.y - mouse.y) * 0.18;
       mouse.s += (target.s - mouse.s) * 0.12;
@@ -91,7 +102,13 @@ export default function How() {
       target = { x: e.clientX - r.left, y: e.clientY - r.top, s: 1 };
       if (mouse.x < -999) { mouse.x = target.x; mouse.y = target.y; }
     };
-    const onLeave = () => { target.s = 0; };
+    const onLeave = (e: PointerEvent) => { if (e.pointerType === "mouse") target.s = 0; };
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse") return;
+      onMove(e);
+      held = performance.now() + 2500; // האצבע מחזיקה את המגנט 2.5 שניות, ואז הוא חוזר להסתובב
+      t0 = performance.now();
+    };
 
     const ro = new ResizeObserver(resize);
     ro.observe(canvas);
@@ -107,7 +124,9 @@ export default function How() {
     io.observe(box);
     box.addEventListener("pointermove", onMove);
     box.addEventListener("pointerleave", onLeave);
+    box.addEventListener("pointerdown", onDown);
     return () => {
+      box.removeEventListener("pointerdown", onDown);
       ro.disconnect(); io.disconnect(); cancelAnimationFrame(raf);
       box.removeEventListener("pointermove", onMove);
       box.removeEventListener("pointerleave", onLeave);
@@ -149,6 +168,7 @@ export default function How() {
             </div>
           ))}
           <span className="hint">{how.hint}</span>
+          <span className="hint-touch" aria-hidden="true">געו בנסורת: האצבע היא המגנט</span>
         </div>
         <div className="more">
           <span className="micro">כל הנתונים בדיוניים.</span>

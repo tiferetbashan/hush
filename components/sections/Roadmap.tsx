@@ -15,6 +15,8 @@ gsap.registerPlugin(ScrollTrigger, useGSAP);
 export default function Roadmap() {
   const root = useRef<HTMLElement>(null);
   const rail = useRef<HTMLDivElement>(null);
+  const hud = useRef<HTMLDivElement>(null);
+  const count = useRef<HTMLSpanElement>(null);
 
   useGSAP(
     () => {
@@ -32,7 +34,13 @@ export default function Roadmap() {
             start: "top top",
             end: () => "+=" + Math.max(dist(), window.innerHeight * 0.6),
             invalidateOnRefresh: true,
-            onUpdate: (self) => track.style.setProperty("--p", self.progress.toFixed(3)),
+            onUpdate: (self) => {
+              track.style.setProperty("--p", self.progress.toFixed(3));
+              // מונה התחנות והרמז: "שלב 2 מתוך 4", והרמז נעלם כשמגיעים לסוף
+              const n = roadmap.length;
+              if (count.current) count.current.textContent = String(Math.min(n, Math.round(self.progress * (n - 1)) + 1));
+              hud.current?.classList.toggle("done", self.progress > 0.97);
+            },
           },
         });
       });
@@ -46,6 +54,11 @@ export default function Roadmap() {
         <div className="intro">
           <h2 id="roadmap-title" className="giant" style={{ margin: 0 }}>2030</h2>
           <p>השנה שבה מירוץ שקט עולה לאוויר.</p>
+          {/* רק כשהציר באמת זז לצד (מחשב, עם תנועה): מכריזים על זה לפני שהדף "נתקע" */}
+          <div className="rail-hud" ref={hud} aria-hidden="true">
+            <span className="mono"><span ref={count}>1</span> / {roadmap.length}</span>
+            <span className="go">ממשיכים לגלול, הציר זז לצד <b>←</b></span>
+          </div>
         </div>
         <div className="rail" ref={rail} data-layout-ok="גלילה לצד: הכרטיסים מחוץ למסך נכנסים בגלילה">
           <span className="airline" aria-hidden="true"><i /></span>

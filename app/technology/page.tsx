@@ -3,7 +3,7 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import { CarSvg, Pending } from "@/components/Brand";
 import Stamp from "@/components/Stamp";
-import { site } from "@/lib/content";
+import MeetButton from "@/components/MeetButton";
 
 export const metadata: Metadata = {
   title: "איך HUSH מרחפת · הטכנולוגיה",
@@ -59,7 +59,17 @@ export default function Technology() {
           <Pending className="tech-visual" what="תקריב ענק של הגחון ומגנטי הריחוף, אור צהוב מלמטה" />
         </section>
 
-        <section className="zone wrap" aria-labelledby="sys-title">
+        {/* תוכן עניינים: העמוד ארוך, וכל משקיע מחפש משהו אחר */}
+        <nav className="toc" aria-label="בעמוד הזה">
+          <ul>
+            <li><a href="#systems"><b className="mono">01</b>המערכות</a></li>
+            <li><a href="#compare"><b className="mono">02</b>השוואה</a></li>
+            <li><a href="#safety"><b className="mono">03</b><span className="hide-xs">פטנטים ו</span>בטיחות</a></li>
+            <li><a href="#faq"><b className="mono">04</b>שאלות</a></li>
+          </ul>
+        </nav>
+
+        <section className="zone wrap" id="systems" aria-labelledby="sys-title">
           <div className="zone-label"><span className="mono">3 SYSTEMS</span><span>שלוש המערכות</span></div>
           <h2 id="sys-title" className="head" style={{ margin: "0 0 var(--s-group)" }}>אף אחת לא נוגעת בכביש</h2>
           <ol className="systems">
@@ -74,7 +84,7 @@ export default function Technology() {
           <div className="tech-car" aria-hidden="true"><CarSvg field /></div>
         </section>
 
-        <section className="zone tech-compare" aria-labelledby="cmp-title">
+        <section className="zone tech-compare" id="compare" aria-labelledby="cmp-title">
           <div className="wrap">
             <div className="zone-label"><span className="mono">VS</span><span>השוואה</span></div>
             <h2 id="cmp-title" className="head" style={{ margin: "0 0 var(--s-group)" }}>גלגלים, כנפיים, או שדה</h2>
@@ -104,7 +114,7 @@ export default function Technology() {
           </div>
         </section>
 
-        <section className="zone wrap tech-two" aria-label="פטנטים ובטיחות">
+        <section className="zone wrap tech-two" id="safety" aria-label="פטנטים ובטיחות">
           <div>
             <div className="zone-label"><span className="mono">3 PENDING</span><span>פטנטים</span><span className="tag">בדיוני</span></div>
             <div className="patent-stamps" aria-hidden="true">
@@ -149,7 +159,7 @@ export default function Technology() {
           </div>
         </section>
 
-        <section className="zone wrap" aria-labelledby="faq-title">
+        <section className="zone wrap" id="faq" aria-labelledby="faq-title">
           <div className="zone-label"><span className="mono">FAQ</span><span>שאלות טכניות</span><span className="tag">תשובות בדיוניות</span></div>
           <h2 id="faq-title" className="sr-only">שאלות טכניות</h2>
           <dl className="faq">
@@ -166,7 +176,7 @@ export default function Technology() {
           <h2 id="cta-title" className="giant" style={{ margin: 0 }}>ראיתם מספיק?</h2>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
             <Link className="btn" href="/#round" data-cta="tech" data-deck>לבקש את המצגת <span className="arr" aria-hidden="true">←</span></Link>
-            <a className="btn ghost" href={`mailto:${site.email}`}>לקבוע פגישה של 20 דקות</a>
+            <MeetButton />
           </div>
         </section>
       </main>
