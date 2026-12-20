@@ -12,10 +12,10 @@ export const chapters = [
   { id: "top", db: 96, label: "פתיחה", nav: false },
   { id: "noise", db: 96, label: "הרעש", nav: true },
   { id: "how", db: 60, label: "הטכנולוגיה", nav: true },
-  { id: "moment", db: 30, label: "ההמראה", nav: false },
+  { id: "moment", db: 30, label: "ההמראה", nav: false, group: "how" },
   { id: "numbers", db: 14, label: "המספרים", nav: true },
-  { id: "roadmap", db: 10, label: "מפת דרכים", nav: false },
-  { id: "market", db: 6, label: "השוק", nav: false },
+  { id: "roadmap", db: 10, label: "מפת דרכים", nav: false, group: "numbers" },
+  { id: "market", db: 6, label: "השוק", nav: false, group: "numbers" },
   { id: "team", db: 3, label: "הצוות", nav: true },
   { id: "round", db: 0, label: "הסבב", nav: true },
 ] as const;

@@ -3,7 +3,7 @@ import { useEffect, useRef, useState } from "react";
 
 /**
  * הלואודר: 96 דציבל יורדים ל-0, ואז האתר נפתח. פעם אחת בביקור.
- * ההתקדמות לפי זמן ולא לפי פריימים, עם Math.max(0, ...) (bugs.md), ועצירה מובטחת אחרי 1.8 שניות.
+ * ההתקדמות לפי זמן ולא לפי פריימים, עם Math.max(0, ...) (bugs.md), ועצירה מובטחת אחרי שנייה.
  * בלי JS או עם reduced-motion הוא בכלל לא מוצג (globals.css), וגם אם React לא עלה הוא נעלם לבד אחרי 4 שניות.
  */
 export default function Loader() {
@@ -17,7 +17,7 @@ export default function Loader() {
     const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     // כבר ראו אותו, או ביקשו פחות תנועה: ה-CSS כבר מסתיר אותו (display:none), אין מה להריץ
     if (html.classList.contains("seen") || reduce) return;
-    const D = 1800;
+    const D = 1000; // היה 1.8 שניות: משקיע שמגיע ממייל לא צריך לחכות
     const t0 = performance.now();
     let raf = 0;
     const finish = () => {

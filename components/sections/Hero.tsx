@@ -50,7 +50,7 @@ export default function Hero() {
             {hero.lead.rest}
           </p>
           <div className="ctas">
-            <a className="btn" href="#round" data-cta="hero">
+            <a className="btn" href="#round" data-cta="hero" data-deck>
               {hero.cta} <span className="arr" aria-hidden="true">←</span>
             </a>
             <a className="btn ghost" href="#how">{hero.cta2}</a>

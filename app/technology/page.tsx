@@ -50,7 +50,7 @@ export default function Technology() {
             <h1 id="tech-title" className="giant" style={{ margin: "14px 0 18px" }}>איך מכונית מירוץ מרחפת</h1>
             <p className="sub" style={{ margin: 0, maxWidth: "26ch", color: "var(--foam-70)" }}>שלוש מערכות עובדות יחד, ואף אחת מהן לא נוגעת בכביש.</p>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap", marginTop: 24 }}>
-              <Link className="btn" href="/#round" data-cta="tech-hero">
+              <Link className="btn" href="/#round" data-cta="tech-hero" data-deck>
                 לבקש את המצגת <span className="arr" aria-hidden="true">←</span>
               </Link>
               <span className="micro" style={{ alignSelf: "center" }}>הנייר הטכני (PDF) נשלח יחד עם המצגת.</span>
@@ -165,7 +165,7 @@ export default function Technology() {
         <section className="zone wrap tech-cta" aria-labelledby="cta-title">
           <h2 id="cta-title" className="giant" style={{ margin: 0 }}>ראיתם מספיק?</h2>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
-            <Link className="btn" href="/#round" data-cta="tech">לבקש את המצגת <span className="arr" aria-hidden="true">←</span></Link>
+            <Link className="btn" href="/#round" data-cta="tech" data-deck>לבקש את המצגת <span className="arr" aria-hidden="true">←</span></Link>
             <a className="btn ghost" href={`mailto:${site.email}`}>לקבוע פגישה של 20 דקות</a>
           </div>
         </section>

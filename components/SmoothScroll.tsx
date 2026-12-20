@@ -1,6 +1,7 @@
 "use client";
 import { ReactLenis, useLenis } from "lenis/react";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
@@ -29,10 +30,47 @@ function LenisGsapBridge() {
   return null;
 }
 
+/**
+ * נחיתה על עוגן (/#round מעמוד אחר, או קישור ישיר): הדפדפן קופץ לפני שהגלילות הנעוצות (מפת הדרכים, ההמראה)
+ * מוסיפות את הגובה שלהן, ולכן נוחת מוקדם מדי. אחרי שהכל נמדד שוב, קופצים לעוגן עוד פעם.
+ */
+function HashLanding() {
+  const lenis = useLenis();
+  const path = usePathname();
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    let cancelled = false;
+    // המשתמש כבר התחיל לגלול: לא מושכים אותו בחזרה
+    const stop = () => { cancelled = true; };
+    const evs = ["wheel", "touchstart", "keydown", "pointerdown"] as const;
+    evs.forEach((ev) => window.addEventListener(ev, stop, { once: true, passive: true }));
+    const land = () => {
+      if (cancelled) return;
+      const el = document.getElementById(id);
+      if (!el) return;
+      ScrollTrigger.refresh();
+      if (lenis && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) lenis.scrollTo(el, { immediate: true, force: true });
+      else el.scrollIntoView();
+    };
+    const t1 = window.setTimeout(land, 120);
+    document.fonts?.ready.then(() => window.setTimeout(land, 60));
+    const t2 = window.setTimeout(land, 900); // גיבוי: אחרי שכל הסקשנים סיימו לעלות
+    return () => {
+      cancelled = true;
+      window.clearTimeout(t1);
+      window.clearTimeout(t2);
+      evs.forEach((ev) => window.removeEventListener(ev, stop));
+    };
+  }, [path, lenis]);
+  return null;
+}
+
 export default function SmoothScroll({ children }: { children: React.ReactNode }) {
   return (
     <ReactLenis root options={{ lerp: 0.09, smoothWheel: true, syncTouch: false, autoRaf: false, anchors: { offset: 0 } }}>
       <LenisGsapBridge />
+      <HashLanding />
       {children}
     </ReactLenis>
   );

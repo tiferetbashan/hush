@@ -198,13 +198,28 @@ img, svg, canvas { display: block; }
 }
 .chapters a:hover, .chapters a[aria-current="true"] { color: var(--foam); }
 .chapters a[aria-current="true"]::after { transform: scaleX(1); }
-/* בטלפון: ההדר מציג רק את הפרק הנוכחי (מספר + שם), והוא גם מחליף את מד השקט הצף */
+.site-header nav { position: relative; }
+.chapters-toggle { display: none; }
+/* בטלפון: כפתור עם הפרק הנוכחי (מספר + שם, במקום מד השקט הצף), ולחיצה פותחת את כל הפרקים */
 @media (max-width: 767px) {
-  .chapters li { display: none; }
-  .chapters li:has(a[aria-current="true"]) { display: block; }
-  .chapters a { min-height: 44px; align-items: center; padding: 0 6px; font-size: 14px; color: var(--foam); }
-  .chapters a b { font-size: 12px; }
-  .chapters a::after { bottom: 8px; }
+  .chapters-toggle {
+    display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px;
+    background: none; border: 1px solid var(--foam-12); border-radius: var(--r-btn); color: var(--foam); font: inherit; font-size: 14px; cursor: pointer;
+  }
+  .chapters-toggle b { font-family: var(--f-read); font-weight: 500; font-size: 12px; color: var(--signal); }
+  .chapters-toggle .chev { width: 7px; height: 7px; border-inline-end: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: translateY(-2px) rotate(45deg); transition: transform var(--d-base) var(--ease-settle); }
+  .site-header nav.open .chapters-toggle { border-color: var(--signal); }
+  .site-header nav.open .chev { transform: translateY(2px) rotate(-135deg); }
+  .chapters {
+    position: absolute; top: calc(100% + 8px); left: 50%; translate: -50% 0; z-index: 2;
+    display: none; flex-direction: column; gap: 0; min-width: 220px; padding: 6px;
+    background: var(--chamber-deep); border: 1px solid var(--foam-12); border-radius: var(--r-card); box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+  }
+  .site-header nav.open .chapters { display: flex; }
+  .chapters a { min-height: 48px; align-items: center; padding: 0 12px; font-size: 16px; color: var(--foam); border-radius: var(--r-btn); }
+  .chapters a b { font-size: 12px; min-width: 2ch; }
+  .chapters a::after { inset-inline: 12px; bottom: 8px; }
+  .chapters li + li { border-top: 1px solid var(--foam-12); }
   .site-header .wordmark { font-size: 24px !important; }
 }
 
@@ -332,7 +347,8 @@ section { position: relative; }
 }
 
 /* --- הרגע --- */
-.moment { height: 320svh; }
+/* 2.2 מסכים (היה 3.2): מספיק לרגע, ולא מרגיש שהדף נתקע */
+.moment { height: 220svh; }
 .moment .sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; place-items: center; isolation: isolate; }
 .moment .words { position: absolute; inset-inline: var(--s-in); top: 22svh; z-index: 1; text-align: center; font-family: var(--f-shout); font-weight: 700; font-size: min(14vw, 26svh); line-height: 0.8; }
 /* בלי translate של CSS: GSAP מנפיש את ה-transform (bugs.md) */
@@ -352,7 +368,7 @@ section { position: relative; }
 @keyframes stamp-spin { to { rotate: 360deg; } }
 .stamp-spin { animation: stamp-spin 40s linear infinite; transform-origin: 50% 50%; }
 @media (max-width: 767px) {
-  .moment { height: 260svh; }
+  .moment { height: 200svh; }
   .moment .words { top: 24svh; font-size: 19vw; }
   .moment .car { width: 94vw; left: 3vw; bottom: 22svh; }
   .moment .shadow { bottom: calc(22svh - 6px); width: 86vw; left: 7vw; }
@@ -485,6 +501,35 @@ section { position: relative; }
 .form .fine { font-size: 14px; color: var(--foam-70); margin: 0; }
 .form .status { font-size: 14px; color: var(--error); min-height: 1.3em; margin: 0; }
 @media (max-width: 900px) { .round .grid { grid-template-columns: 1fr; } .form .actions .btn { width: 100%; } }
+.field label .opt { font-weight: 400; color: var(--foam-70); }
+
+/* ============ מגירת המצגת ============ */
+dialog.deck {
+  position: fixed; inset: 0; margin: 0; margin-inline-start: auto; /* RTL: נצמדת לשמאל, בצד של כפתור ההדר */
+  width: min(520px, 100vw); max-width: none; height: 100dvh; max-height: none; padding: 0;
+  background: var(--chamber); color: var(--foam); border: 0; border-inline-start: 1px solid var(--foam-12);
+  overflow-y: auto; overscroll-behavior: contain;
+}
+dialog.deck::backdrop { background: rgb(7 13 22 / 0.7); backdrop-filter: blur(4px); }
+.deck-in { min-height: 100%; display: grid; align-content: start; gap: 12px; padding: var(--s-in); position: relative; isolation: isolate; }
+/* קו האוויר הצהוב של המותג, לאורך המגירה */
+.deck-in::before { content: ""; position: absolute; inset-block: 0; inset-inline-start: 0; width: 2px; background: var(--signal); opacity: 0.8; }
+.deck-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.deck .kicker { display: flex; flex-wrap: wrap; gap: 12px; align-items: baseline; font-size: var(--t-micro); color: var(--foam-70); }
+.deck .kicker .mono { color: var(--signal); }
+.deck-x { width: 44px; height: 44px; display: grid; place-items: center; background: none; border: 1px solid var(--foam-12); border-radius: var(--r-btn); color: var(--foam); font-size: 18px; cursor: pointer; transition: border-color var(--d-fast), transform var(--d-base) var(--ease-settle); }
+.deck-x:hover { border-color: var(--signal); transform: rotate(90deg); }
+.deck-lede { margin: 0 0 8px; color: var(--foam-70); max-width: 40ch; }
+.form.in-drawer { padding: 0; background: none; border: 0; border-radius: 0; margin-top: var(--s-item); }
+.form.in-drawer .actions .btn { width: 100%; }
+@media (prefers-reduced-motion: no-preference) {
+  dialog.deck { transition: translate 0.45s var(--ease-shift), overlay 0.45s allow-discrete, display 0.45s allow-discrete; translate: -100% 0; }
+  dialog.deck[open] { translate: 0 0; }
+  @starting-style { dialog.deck[open] { translate: -100% 0; } }
+  dialog.deck::backdrop { transition: opacity 0.45s, overlay 0.45s allow-discrete, display 0.45s allow-discrete; opacity: 0; }
+  dialog.deck[open]::backdrop { opacity: 1; }
+  @starting-style { dialog.deck[open]::backdrop { opacity: 0; } }
+}
 
 /* --- פוטר --- */
 .site-footer { position: relative; overflow: hidden; border-top: 1px solid var(--foam-12); padding-top: var(--s-group); }

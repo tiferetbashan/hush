@@ -27,6 +27,7 @@ export default function Moment() {
             if (alt.current) alt.current.textContent = "0.00";
             return;
           }
+          const PAUSE = 0.1;
           const tl = gsap.timeline({
             defaults: { ease: "none" },
             scrollTrigger: {
@@ -35,13 +36,14 @@ export default function Moment() {
               end: "bottom bottom",
               scrub: 0.8,
               invalidateOnRefresh: true,
-              onUpdate: (self) => {
-                const p = gsap.utils.clamp(0, 1, (self.progress - 0.18) / 0.62);
-                if (alt.current) alt.current.textContent = (p * 3).toFixed(2);
-              },
+            },
+            // מד הגובה לפי הזמן של הטיימליין עצמו, כך שהוא תמיד צמוד לתנועה של המכונית
+            onUpdate: () => {
+              const p = gsap.utils.clamp(0, 1, (tl.time() - PAUSE) / 0.62);
+              if (alt.current) alt.current.textContent = (p * 3).toFixed(2);
             },
           });
-          tl.to({}, { duration: 0.18 }) // רגע של שקט לפני ההמראה
+          tl.to({}, { duration: PAUSE }) // רגע קצר של שקט לפני ההמראה
             // "והיא פשוט ממשיכה למעלה": המכונית עוברת מול המילים ויוצאת מהפריים למעלה. הצל נשאר על האספלט.
             .to(".car", { y: () => -window.innerHeight * 0.95, duration: 0.62, ease: "power2.inOut" })
             .to(".shadow", { scaleX: 0.4, autoAlpha: 0.3, duration: 0.62 }, "<")
