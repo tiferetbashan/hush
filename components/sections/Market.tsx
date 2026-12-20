@@ -2,6 +2,7 @@
 import { market } from "@/lib/content";
 import { useInView } from "@/components/useInView";
 import { Pending } from "@/components/Brand";
+import Marks from "@/components/Marks";
 
 /** השוק: האזור הבהיר היחיד באתר. ספרות מתגלגלות כמו מונה של מכשיר (rb-Counter, מוסב). */
 function Roll({ to, on }: { to: number; on: boolean }) {
@@ -25,6 +26,7 @@ export default function Market() {
   const [ref, inView] = useInView<HTMLElement>();
   return (
     <section className="zone market" id="market" ref={ref} aria-labelledby="market-title">
+      <Marks db={6} log="MARKET MODEL v3 · 2026 · DEMO DATA" />
       <div className="wrap">
         <div className="zone-label">
           <span className="mono">6 dB</span>

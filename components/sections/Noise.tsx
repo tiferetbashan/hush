@@ -2,12 +2,14 @@
 import { noise } from "@/lib/content";
 import { Pending } from "@/components/Brand";
 import { useInView } from "@/components/useInView";
+import Marks from "@/components/Marks";
 
 /** הרעש: המספרים מטושטשים כמו רעש ומתחדדים כשהם נכנסים (rb-speeding-text, מוסב). התמונה במסכה של קוץ קצף. */
 export default function Noise() {
   const [ref, inView] = useInView<HTMLElement>();
   return (
     <section className="zone noise" id="noise" ref={ref} aria-labelledby="noise-title">
+      <Marks db={96} log="REF · TRACKSIDE · 1.5 m · 130 dB(A)" />
       <div className="wrap">
         <div className="zone-label">
           <span className="mono">96 dB</span>

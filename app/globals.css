@@ -253,6 +253,26 @@ section { position: relative; }
 .zone-label { display: flex; flex-wrap: wrap; gap: 14px; align-items: baseline; font-size: var(--t-micro); color: var(--foam-70); margin-bottom: var(--s-group); }
 .zone-label .mono { color: var(--signal); }
 
+/* --- קישוטים: סימני שרטוט בפינות, גל קול שנרגע, שורת יומן ניסוי (components/Marks.tsx) --- */
+.marks { position: absolute; inset: 0; pointer-events: none; z-index: 0; --m: 16px; --c: 14px; }
+.zone > .wrap, .zone > .grid { position: relative; z-index: 1; }
+.marks .reg { position: absolute; width: var(--c); height: var(--c); border: 0 solid currentColor; opacity: 0.4; }
+.marks .tl { top: var(--m); left: var(--m); border-top-width: 1.5px; border-left-width: 1.5px; }
+.marks .tr { top: var(--m); right: var(--m); border-top-width: 1.5px; border-right-width: 1.5px; }
+.marks .bl { bottom: var(--m); left: var(--m); border-bottom-width: 1.5px; border-left-width: 1.5px; }
+.marks .br { bottom: var(--m); right: var(--m); border-bottom-width: 1.5px; border-right-width: 1.5px; }
+/* שנתה קטנה באמצע כל פינה עליונה, כמו סימן רישום בהדפסה */
+.marks .tl::after, .marks .tr::after { content: ""; position: absolute; top: calc(var(--c) * -0.5 - 1px); width: 1.5px; height: calc(var(--c) * 0.5); background: currentColor; }
+.marks .tl::after { left: calc(var(--c) * 0.5); }
+.marks .tr::after { right: calc(var(--c) * 0.5); }
+.marks .wave { position: absolute; top: calc(var(--s-out) * 0.32); left: 50%; translate: -50% 0; width: min(46%, 560px); height: 36px; opacity: 0.45; }
+.marks .log { position: absolute; bottom: calc(var(--m) - 3px); right: calc(var(--m) + var(--c) + 12px); max-width: calc(100% - 2 * (var(--m) + var(--c) + 12px)); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; letter-spacing: 0.06em; opacity: 0.7; }
+@media (max-width: 767px) {
+  .marks { --m: 10px; --c: 11px; }
+  .marks .wave { width: 64%; top: calc(var(--s-out) * 0.28); }
+  .marks .log { font-size: 11px; }
+}
+
 /* --- הירו --- */
 .hero {
   height: 100svh; min-height: 560px; position: relative; overflow: hidden; isolation: isolate;

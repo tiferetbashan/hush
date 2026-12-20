@@ -3,6 +3,7 @@ import { numbers } from "@/lib/content";
 import { useInView } from "@/components/useInView";
 import Stamp from "@/components/Stamp";
 import { Mark } from "@/components/Brand";
+import Marks from "@/components/Marks";
 
 /** המספרים: עמודות עם קווים דקים, ומדי מחוג שעולים פעם אחת (rb-instrument-dial, מוסב לדציבלים). */
 function Dial({ deg }: { deg: number }) {
@@ -29,6 +30,7 @@ export default function Numbers() {
   const [ref, inView] = useInView<HTMLElement>("0px 0px -25% 0px");
   return (
     <section className={`zone numbers ${inView ? "in" : ""}`} id="numbers" ref={ref} aria-labelledby="numbers-title">
+      <Marks db={14} log="RUN 12 · HX-01 · CHAMBER B · 21.4°C" />
       <div className="wrap">
         <div className="head-row">
           <div>

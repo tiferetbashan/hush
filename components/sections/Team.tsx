@@ -1,11 +1,13 @@
 import { team } from "@/lib/content";
 import { Pending } from "@/components/Brand";
 import RowDots from "@/components/RowDots";
+import Marks from "@/components/Marks";
 
 /** הצוות: שלושה כרטיסים בגבהים שונים, כאילו מרחפים. בריחוף עולים 14 פיקסלים וקו האוויר נדלק. */
 export default function Team() {
   return (
     <section className="zone team" id="team" aria-labelledby="team-title">
+      <Marks db={3} log="CREW · 3 ENGINEERS · HX PROGRAM" />
       <div className="wrap">
         <div className="zone-label">
           <span className="mono">3 dB</span>

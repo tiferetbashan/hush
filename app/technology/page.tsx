@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import { CarSvg, Pending } from "@/components/Brand";
 import Stamp from "@/components/Stamp";
+import Marks from "@/components/Marks";
 import MeetButton from "@/components/MeetButton";
 
 export const metadata: Metadata = {
@@ -85,6 +86,7 @@ export default function Technology() {
         </section>
 
         <section className="zone tech-compare" id="compare" aria-labelledby="cmp-title">
+          <Marks db={60} log="BENCH · WHEELS / ROTORS / FIELD · DEMO DATA" />
           <div className="wrap">
             <div className="zone-label"><span className="mono">VS</span><span>השוואה</span></div>
             <h2 id="cmp-title" className="head" style={{ margin: "0 0 var(--s-group)" }}>גלגלים, כנפיים, או שדה</h2>

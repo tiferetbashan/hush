@@ -3,6 +3,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { how } from "@/lib/content";
 import { Pending } from "@/components/Brand";
+import Marks from "@/components/Marks";
 
 /**
  * איך זה עובד: נסורת ברזל סביב הגחון (rb-MagnetLines, מוסב). שני קטבים מתחת לגחון יוצרים את השדה,
@@ -146,6 +147,7 @@ export default function How() {
 
   return (
     <section className="zone how" id="how" aria-labelledby="how-title">
+      <Marks db={60} log="FIELD MAP · 48 MAGNETS · 2,000 Hz LOOP" />
       <div className="wrap">
         <div className="zone-label">
           <span className="mono">60 dB</span>
