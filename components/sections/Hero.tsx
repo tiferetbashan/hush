@@ -31,9 +31,9 @@ export default function Hero() {
           <span>{hero.kicker[1]}</span>
         </div>
         <h1 id="hero-title">
-          <em>0</em> דציבל
+          מכונית מירוץ
           <br />
-          ב-300 קמ״ש
+          <em>שמרחפת</em>
         </h1>
       </div>
 

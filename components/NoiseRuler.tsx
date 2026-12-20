@@ -22,7 +22,7 @@ export default function NoiseRuler() {
   return (
     <div className={`ruler ${on ? "in" : ""}`} ref={ref}>
       <div className="ruler-head">
-        <h3 className="sub" style={{ margin: 0 }}>כמה זה 0 דציבל?</h3>
+        <h3 className="sub" style={{ margin: 0 }}>וכמה שקט זה?</h3>
         <p>רעש נמדד בדציבלים. כל 10 דציבל נוספים נשמעים בערך כפול חזק.</p>
       </div>
       <div className="ruler-scale">

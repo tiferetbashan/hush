@@ -20,7 +20,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "he_IL",
     siteName: "HUSH",
-    title: "HUSH · 0 דציבל ב-300 קמ״ש",
+    title: "HUSH · מכונית מירוץ שמרחפת על שדה מגנטי",
     description: "מכונית מירוץ על ריחוף מגנטי. אתר הדגמה, כל הנתונים בדיוניים.",
   },
   // חברה בדיונית: לא מבקשים ממנועי חיפוש לאנדקס אותה כאילו היא אמיתית

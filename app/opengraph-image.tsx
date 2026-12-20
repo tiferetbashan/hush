@@ -3,7 +3,7 @@ import { ImageResponse } from "next/og";
 export const dynamic = "force-static";
 
 // תמונת שיתוף בצבעי המותג. באנגלית בלבד, כי הגופן המובנה של ImageResponse בלי עברית.
-export const alt = "HUSH · 0 dB at 300 km/h · demo site, fictional data";
+export const alt = "HUSH · the race car that floats on a magnetic field · demo site, fictional data";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -21,9 +21,9 @@ export default async function Image() {
           <span style={{ fontSize: 48, fontWeight: 800, letterSpacing: 6 }}>HUSH</span>
         </div>
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <span style={{ fontSize: 150, fontWeight: 800, lineHeight: 0.9 }}>
-            <span style={{ color: "#f2c230" }}>0 dB</span>&nbsp;at 300 km/h
-          </span>
+          <span style={{ fontSize: 120, fontWeight: 800, lineHeight: 0.95 }}>The race car</span>
+          <span style={{ fontSize: 120, fontWeight: 800, lineHeight: 0.95, color: "#f2c230" }}>that floats.</span>
+          <span style={{ fontSize: 30, marginTop: 18, color: "rgba(235,231,220,.75)" }}>14 mm of air · magnetic levitation · 300 km/h</span>
           <div style={{ marginTop: 26, width: 420, height: 3, background: "#f2c230" }} />
         </div>
         <span style={{ fontSize: 26, color: "rgba(235,231,220,.6)" }}>SEED ROUND · DEMO SITE · ALL DATA IS FICTIONAL</span>

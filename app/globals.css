@@ -268,6 +268,11 @@ section { position: relative; }
 .hero .lead { max-width: 40ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; color: var(--foam-70); margin: 0; }
 .hero .lead b { color: var(--foam); }
 .hero .ctas { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+/* מסך נמוך (לפטופ 600-700): הכותרת והמכונית קטנות יותר, כך שהמכונית חותכת רק את תחתית "שמרחפת" ולא מסתירה אותה */
+@media (max-height: 720px) and (min-width: 768px) {
+  .hero h1 { font-size: min(15.5vw, 19svh); }
+  .hero .car-wrap { height: min(26svh, 28vw); bottom: clamp(150px, 26svh, 290px); }
+}
 @media (max-width: 767px) {
   .hero h1 { font-size: min(27vw, 16svh); line-height: 0.8; margin-top: 44px; }
   .hero .car-wrap { inset-inline: 0; bottom: clamp(200px, 30svh, 260px); height: 20svh; }
@@ -417,7 +422,7 @@ section { position: relative; }
 .stamp-spin { animation: stamp-spin 40s linear infinite; transform-origin: 50% 50%; }
 @media (max-width: 767px) {
   .moment { height: 200svh; }
-  .moment .words { top: 24svh; font-size: 19vw; }
+  .moment .words { top: max(24svh, calc(var(--header-h) + 124px)); font-size: 19vw; }
   .moment .car { width: 94vw; left: 3vw; bottom: 22svh; }
   .moment .shadow { bottom: calc(22svh - 6px); width: 86vw; left: 7vw; }
   .moment .track { height: calc(22svh - 2px); }
