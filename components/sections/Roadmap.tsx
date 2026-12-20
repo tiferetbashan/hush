@@ -1,0 +1,68 @@
+"use client";
+import { useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useGSAP } from "@gsap/react";
+import { roadmap } from "@/lib/content";
+import { Pending } from "@/components/Brand";
+
+gsap.registerPlugin(ScrollTrigger, useGSAP);
+
+/**
+ * מפת דרכים: גלילה לצד (pin על העטיפה, תנועה על המסילה), וקו האוויר הצהוב נמתח לאורך הציר.
+ * RTL: התוכן גולש שמאלה, ולכן x חיובי (gsap.md §6). בטלפון וב-reduced-motion: רשימה רגילה.
+ */
+export default function Roadmap() {
+  const root = useRef<HTMLElement>(null);
+  const rail = useRef<HTMLDivElement>(null);
+
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+      mm.add("(min-width: 768px) and (prefers-reduced-motion: no-preference)", () => {
+        const track = rail.current!;
+        const dist = () => Math.max(0, track.getBoundingClientRect().width - window.innerWidth);
+        gsap.to(track, {
+          x: () => dist(),
+          ease: "none",
+          scrollTrigger: {
+            trigger: ".pin",
+            pin: true,
+            scrub: 1,
+            start: "top top",
+            end: () => "+=" + Math.max(dist(), window.innerHeight * 0.6),
+            invalidateOnRefresh: true,
+            onUpdate: (self) => track.style.setProperty("--p", self.progress.toFixed(3)),
+          },
+        });
+      });
+    },
+    { scope: root }
+  );
+
+  return (
+    <section className="roadmap" id="roadmap" ref={root} aria-labelledby="roadmap-title">
+      <div className="pin">
+        <div className="intro">
+          <h2 id="roadmap-title" className="giant" style={{ margin: 0 }}>2030</h2>
+          <p>השנה שבה מירוץ שקט עולה לאוויר.</p>
+        </div>
+        <div className="rail" ref={rail} data-layout-ok="גלילה לצד: הכרטיסים מחוץ למסך נכנסים בגלילה">
+          <span className="airline" aria-hidden="true"><i /></span>
+          <ol style={{ display: "contents", listStyle: "none" }}>
+            {roadmap.map((s) => (
+              <li key={s.y} className={`stop ${s.now ? "now" : ""}`}>
+                <span className="y">{s.y}</span>
+                <div>
+                  {s.y === "2030" && <Pending what="מסלול הליגה בלילה, קטע רמפה מגנטית באור צהוב" style={{ marginBottom: 16 }} />}
+                  <p>{s.t}</p>
+                  {s.now && <span className="tag" style={{ marginTop: 12, borderColor: "var(--signal)", color: "var(--signal)" }}>← הסבב הזה</span>}
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </div>
+    </section>
+  );
+}

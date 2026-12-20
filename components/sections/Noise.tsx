@@ -1,0 +1,38 @@
+"use client";
+import { noise } from "@/lib/content";
+import { Pending } from "@/components/Brand";
+import { useInView } from "@/components/useInView";
+
+/** הרעש: המספרים מטושטשים כמו רעש ומתחדדים כשהם נכנסים (rb-speeding-text, מוסב). התמונה במסכה של קוץ קצף. */
+export default function Noise() {
+  const [ref, inView] = useInView<HTMLElement>();
+  return (
+    <section className="zone noise" id="noise" ref={ref} aria-labelledby="noise-title">
+      <div className="wrap">
+        <div className="zone-label">
+          <span className="mono">96 dB</span>
+          <span>הבעיה</span>
+        </div>
+        <div className="grid">
+          <div>
+            <h2 id="noise-title" className={`giant-n speed ${inView ? "in" : ""}`}>
+              96<small className="mono">dB</small>
+              <span className="sr-only"> דציבל</span>
+            </h2>
+            <p className="lede">{noise.lede}</p>
+            <ul className="facts">
+              {noise.facts.map((f, i) => (
+                <li key={f.n}>
+                  <b className={`speed ${inView ? "in" : ""}`} style={{ transitionDelay: `${0.25 + i * 0.12}s` }}>{f.n}</b>
+                  <span>{f.t}</span>
+                </li>
+              ))}
+            </ul>
+            <p className="micro" style={{ marginTop: 14 }}>כל הנתונים בדיוניים.</p>
+          </div>
+          <Pending className="photo" what="מסלול מירוץ רגיל באבק וגומי, דואוטון כחול לילה" />
+        </div>
+      </div>
+    </section>
+  );
+}

@@ -1,0 +1,39 @@
+import { team } from "@/lib/content";
+import { Pending } from "@/components/Brand";
+
+/** הצוות: שלושה כרטיסים בגבהים שונים, כאילו מרחפים. בריחוף עולים 14 פיקסלים וקו האוויר נדלק. */
+export default function Team() {
+  return (
+    <section className="zone team" id="team" aria-labelledby="team-title">
+      <div className="wrap">
+        <div className="zone-label">
+          <span className="mono">3 dB</span>
+          <span>הצוות</span>
+          <span className="tag">אנשים בדיוניים · הדגמה</span>
+        </div>
+        <h2 id="team-title" className="head" style={{ margin: "0 0 var(--s-group)", maxWidth: "14ch" }}>
+          שלושה מהנדסים ששנים בנו דברים שמרחפים
+        </h2>
+        <ul className="cards" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+          {team.map((p) => (
+            <li className="card" key={p.name}>
+              <Pending className="photo" what={`דיוקן בדיוני, אותו אור עליון: ${p.name}`} />
+              <div>
+                <h3>{p.name}</h3>
+                <p>
+                  <b style={{ color: "var(--foam)" }}>{p.role}.</b> {p.line}
+                </p>
+              </div>
+            </li>
+          ))}
+        </ul>
+        <div className="advisors">
+          <span className="micro">יועצים:</span>
+          <span className="slot">מקום ליועץ/ת</span>
+          <span className="slot">מקום ליועץ/ת</span>
+          <span className="slot">מקום ליועץ/ת</span>
+        </div>
+      </div>
+    </section>
+  );
+}
