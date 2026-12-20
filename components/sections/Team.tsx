@@ -14,7 +14,7 @@ export default function Team() {
         <h2 id="team-title" className="head" style={{ margin: "0 0 var(--s-group)", maxWidth: "14ch" }}>
           שלושה מהנדסים ששנים בנו דברים שמרחפים
         </h2>
-        <ul className="cards" style={{ listStyle: "none", margin: 0, padding: 0 }}>
+        <ul className="cards" style={{ listStyle: "none", margin: 0 }} data-layout-ok="בטלפון: שורה שגוללים לצד">
           {team.map((p) => (
             <li className="card" key={p.name}>
               <Pending className="photo" what={`דיוקן בדיוני, אותו אור עליון: ${p.name}`} />

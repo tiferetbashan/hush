@@ -168,7 +168,9 @@ img, svg, canvas { display: block; }
 .loader .line { position: absolute; bottom: 22svh; inset-inline: 30%; height: 1.5px; background: var(--foam-12); }
 .loader .line i { position: absolute; inset-block: 0; left: 0; width: 100%; background: var(--signal); transform-origin: left; transform: scaleX(0); }
 .loader .skipl { position: absolute; bottom: var(--s-in); inset-inline-start: var(--s-in); }
-.loader.done { opacity: 0; visibility: hidden; transition: opacity 0.6s var(--ease-settle), visibility 0s 0.6s; }
+/* יציאה: המסך עולה כמו וילון, לא נמס (כך ה-0 לא מרחף מעל הכותרת) */
+.loader { clip-path: inset(0 0 0 0); }
+.loader.done { clip-path: inset(0 0 100% 0); visibility: hidden; transition: clip-path 0.8s var(--ease-shift), visibility 0s 0.8s; }
 @keyframes loader-failsafe { to { opacity: 0; visibility: hidden; } }
 
 /* ============ הדר ============ */
@@ -371,6 +373,9 @@ section { position: relative; }
 .numbers .needle { transform-origin: 100px 100px; transform: rotate(-90deg); transition: transform 1.6s var(--ease-settle); }
 .numbers.in .needle { transform: rotate(var(--deg)); }
 .numbers .stampcol { display: grid; place-items: center; padding: 28px 0 0 clamp(16px, 2vw, 28px); border-inline-start: 1px solid var(--foam-12); }
+/* החותמת חוצה את קו העמודה, כמו חותמת דיו שהוטבעה על הדף */
+.numbers .stampcol > span { transform: translateX(26%); }
+@media (max-width: 900px) { .numbers .stampcol > span { transform: none; } }
 .numbers .head-row { display: flex; justify-content: space-between; align-items: end; gap: 20px; margin-bottom: var(--s-group); flex-wrap: wrap; }
 @media (hover: hover) { .numbers .col:hover .needle { transition-duration: 0.3s; } }
 @media (max-width: 900px) {
@@ -430,7 +435,7 @@ section { position: relative; }
 @media (max-width: 900px) { .market .grid { grid-template-columns: 1fr; } .market .counter { justify-content: flex-start; } }
 
 /* --- הצוות --- */
-.team .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); align-items: start; }
+.team .cards { padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(14px, 2vw, 28px); align-items: start; }
 .team .card { display: grid; gap: 14px; transition: transform var(--d-base) var(--ease-settle); }
 .team .card:nth-child(2) { margin-top: 64px; }
 .team .card:nth-child(3) { margin-top: 28px; }
@@ -445,7 +450,9 @@ section { position: relative; }
 .team .advisors { margin-top: var(--s-group); display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
 .team .advisors span.slot { border: 1px dashed var(--foam-40); border-radius: var(--r-tag); padding: 6px 12px; font-size: 14px; color: var(--foam-70); }
 @media (max-width: 900px) {
-  .team .cards { grid-template-columns: 1fr; max-width: 420px; }
+  /* בטלפון: שורה אחת שגוללים לצד, במקום שלושה מסכים של משבצות */
+  .team .cards { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 14px; margin-inline: calc(var(--s-in) * -1); padding-inline: var(--s-in); scroll-padding-inline: var(--s-in); scrollbar-width: thin; }
+  .team .card { scroll-snap-align: start; }
   .team .card:nth-child(n) { margin-top: 0; }
 }
 
@@ -514,7 +521,11 @@ section { position: relative; }
 .patents { margin: 0; padding-inline-start: 1.2em; display: grid; gap: 14px; font-size: 18px; }
 .patents li::marker { color: var(--signal); font-family: var(--f-read); }
 .steps { list-style: none; margin: 22px 0 0; padding: 0; display: grid; gap: 8px; }
-.steps li { display: flex; gap: 14px; align-items: center; padding: 14px 16px; border-radius: var(--r-card); border: 1px solid var(--foam-12); }
+.steps li { display: flex; gap: 14px; align-items: center; min-height: 72px; padding: 10px 16px; border-radius: var(--r-card); border: 1px solid var(--foam-12); }
+.steps .step-t { flex: 1; }
+.steps .step-car { width: 128px; aspect-ratio: 400/150; transform: translateY(var(--lift)); border-bottom: 1px solid var(--foam-40); }
+.steps .step-car .air { opacity: var(--air); }
+.patent-stamps { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-bottom: var(--s-group); }
 .steps .mono { color: var(--signal); }
 /* שאלות פתוחות, לא אקורדיון (החלטה 2026-11-30) */
 .faq { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(24px, 4vw, 64px); }
@@ -538,6 +549,15 @@ section { position: relative; }
 .simple { min-height: 100svh; display: grid; align-content: center; padding: calc(var(--header-h) + 40px) var(--s-in) var(--s-in); position: relative; isolation: isolate; }
 .simple::before { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--foam-pattern) 0 0/24px; -webkit-mask: linear-gradient(#000, transparent 70%); mask: linear-gradient(#000, transparent 70%); }
 .simple h1 { padding-block: 0.1em 0.16em; }
+.simple .actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: var(--s-group); }
+.simple.split { grid-template-columns: 1fr 1.05fr; gap: var(--s-group) clamp(32px, 5vw, 80px); align-items: center; align-content: center; }
+.parked { margin: 0; position: relative; display: grid; gap: 0; align-self: end; padding-bottom: 4svh; }
+.parked-car { width: 100%; aspect-ratio: 400/150; }
+.parked-track { height: 1.5px; background: var(--foam-40); position: relative; }
+.parked-track::after { content: ""; position: absolute; inset-inline: 0; top: 18px; height: 2px; background: repeating-linear-gradient(90deg, var(--foam-12) 0 40px, transparent 40px 90px); }
+.parked figcaption { margin-top: 34px; font-size: 13px; color: var(--foam-70); text-align: end; }
+.parked.empty .ghost-air { width: 78%; height: 1.5px; margin: 0 auto 13%; background: var(--signal); box-shadow: 0 0 18px 2px var(--signal-20); margin-top: 24%; }
+@media (max-width: 900px) { .simple.split { grid-template-columns: 1fr; align-content: start; } .parked { padding-bottom: 0; } }
 .simple p { font-size: var(--t-sub); line-height: 1.3; max-width: 30ch; color: var(--foam-70); }
 .prose { max-width: 70ch; padding: calc(var(--header-h) + 60px) var(--s-in) var(--s-out); margin-inline: auto; }
 .prose h1 { font-family: var(--f-shout); font-weight: 700; font-size: var(--t-head); line-height: 0.85; margin: 0 0 var(--s-group); }

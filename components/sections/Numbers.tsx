@@ -54,11 +54,11 @@ export default function Numbers() {
           <div className="stampcol">
             <Stamp
               text="0 DB · נבדק בשקט · הדגמה · 3 פטנטים ממתינים · "
-              center={<span style={{ display: "block", width: 34, height: 34, color: "var(--signal)" }}><Mark /></span>}
-              size={170}
-              rotate={-10}
-              color="var(--foam-70)"
-              fontSize={12}
+              center={<span style={{ display: "block", width: 46, height: 46, color: "var(--signal)" }}><Mark /></span>}
+              size={230}
+              rotate={-8}
+              color="var(--signal)"
+              fontSize={14}
             />
           </div>
         </div>

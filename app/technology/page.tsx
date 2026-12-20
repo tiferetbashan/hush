@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
 import { CarSvg, Pending } from "@/components/Brand";
+import Stamp from "@/components/Stamp";
 import { site } from "@/lib/content";
 
 export const metadata: Metadata = {
@@ -106,6 +107,19 @@ export default function Technology() {
         <section className="zone wrap tech-two" aria-label="פטנטים ובטיחות">
           <div>
             <div className="zone-label"><span className="mono">3 PENDING</span><span>פטנטים</span><span className="tag">בדיוני</span></div>
+            <div className="patent-stamps" aria-hidden="true">
+              {patents.map((p, i) => (
+                <Stamp
+                  key={p.t}
+                  text={`${p.t} · PATENT PENDING · `}
+                  center={<span className="shout" style={{ fontSize: 44, lineHeight: 1 }}>{`0${i + 1}`}</span>}
+                  size={150}
+                  rotate={[-9, 6, -3][i]}
+                  color={i === 1 ? "var(--signal)" : "var(--foam-70)"}
+                  fontSize={12}
+                />
+              ))}
+            </div>
             <ol className="patents">
               {patents.map((p) => (
                 <li key={p.t}><b>{p.t}</b> {p.d}</li>
@@ -116,10 +130,21 @@ export default function Technology() {
             <div className="zone-label"><span className="mono">FAILSAFE</span><span>בטיחות</span></div>
             <h2 className="sub" style={{ margin: "0 0 12px" }}>מה קורה אם החשמל נופל?</h2>
             <p style={{ margin: 0, color: "var(--foam-70)" }}>המגנטים קבועים, ולכן הריחוף לא נעלם עם החשמל. המכונית מאטה בהדרגה, ומתחת ל-40 קמ״ש יורדים גלגלי חירום תוך 0.2 שניות.</p>
+            {/* שלושה מצבים של אותה מכונית: מרחפת, הגלגלים יורדים, עומדת. קו האוויר נכבה בדרך */}
             <ol className="steps">
-              <li><span className="mono">1</span>מאטה בשדה</li>
-              <li><span className="mono">2</span>גלגלים יורדים</li>
-              <li><span className="mono">3</span>עוצרת על המסלול</li>
+              {[
+                { t: "מאטה בשדה", lift: 10, air: 1 },
+                { t: "גלגלים יורדים", lift: 4, air: 0.35 },
+                { t: "עוצרת על המסלול", lift: 0, air: 0 },
+              ].map((s, i) => (
+                <li key={s.t}>
+                  <span className="mono">{i + 1}</span>
+                  <span className="step-t">{s.t}</span>
+                  <span className="step-car" aria-hidden="true" style={{ ["--lift" as string]: `${-s.lift}px`, ["--air" as string]: s.air }}>
+                    <CarSvg label={false} />
+                  </span>
+                </li>
+              ))}
             </ol>
           </div>
         </section>
