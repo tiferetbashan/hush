@@ -2,7 +2,8 @@
 import { useEffect, useRef, useState } from "react";
 
 /**
- * הלואודר: 96 דציבל יורדים ל-0, ואז האתר נפתח. פעם אחת בביקור.
+ * הלואודר: המכונית עולה מ-0 ל-14 מ״מ מעל המסלול (קו האוויר נמתח), ואז האתר נפתח. פעם אחת בביקור.
+ * לא דציבלים: הם מוסברים רק בסרגל הרעש, ובלי ההסבר המספר לא אומר כלום.
  * ההתקדמות לפי זמן ולא לפי פריימים, עם Math.max(0, ...) (bugs.md), ועצירה מובטחת אחרי שנייה.
  * בלי JS או עם reduced-motion הוא בכלל לא מוצג (globals.css), וגם אם React לא עלה הוא נעלם לבד אחרי 4 שניות.
  */
@@ -28,7 +29,7 @@ export default function Loader() {
     const tick = (now: number) => {
       const p = Math.min(Math.max(0, now - t0) / D, 1);
       const e = 1 - Math.pow(1 - p, 4);
-      if (num.current) num.current.textContent = String(Math.round(96 * (1 - e)));
+      if (num.current) num.current.textContent = String(Math.round(14 * e));
       if (line.current) line.current.style.transform = `scaleX(${e})`;
       if (p < 1) raf = requestAnimationFrame(tick);
       else finish();
@@ -40,11 +41,12 @@ export default function Loader() {
 
   if (gone) return null;
   return (
-    <div className="loader" ref={root} role="status" aria-label="טוען: הרעש יורד לאפס">
+    <div className="loader" ref={root} role="status" aria-label="טוען">
       <span className="db" aria-hidden="true">
-        <span ref={num}>96</span>
-        <small className="mono">dB</small>
+        <span ref={num}>0</span>
+        <small className="mono">mm</small>
       </span>
+      <span className="cap mono" aria-hidden="true">AIR GAP</span>
       <span className="line" aria-hidden="true"><i ref={line} /></span>
       <button
         type="button"

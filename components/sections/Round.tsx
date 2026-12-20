@@ -7,10 +7,10 @@ import Marks from "@/components/Marks";
 export default function Round() {
   return (
     <section className="zone round" id="round" aria-labelledby="round-title">
-      <Marks db={0} log="SEED · 2027 · 0 dB · END OF TEST" />
+      <Marks db={0} log="SEED · 2027 · END OF TEST" />
       <div className="wrap">
         <div className="zone-label">
-          <span className="mono">0 dB</span>
+          <span className="mono">SEED</span>
           <span>הסבב</span>
         </div>
         <div className="grid">

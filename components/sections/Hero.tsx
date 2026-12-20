@@ -56,7 +56,6 @@ export default function Hero() {
             <a className="btn ghost" href="#how">{hero.cta2}</a>
           </div>
         </div>
-        <span className="hero-space" aria-hidden="true" />
       </div>
     </section>
   );

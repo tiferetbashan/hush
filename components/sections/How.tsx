@@ -150,7 +150,7 @@ export default function How() {
       <Marks db={60} log="FIELD MAP · 48 MAGNETS · 2,000 Hz LOOP" />
       <div className="wrap">
         <div className="zone-label">
-          <span className="mono">60 dB</span>
+          <span className="mono">FIELD</span>
           <span>הטכנולוגיה</span>
         </div>
         <div className="top">

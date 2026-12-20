@@ -10,7 +10,7 @@ export default function Team() {
       <Marks db={3} log="CREW · 3 ENGINEERS · HX PROGRAM" />
       <div className="wrap">
         <div className="zone-label">
-          <span className="mono">3 dB</span>
+          <span className="mono">CREW</span>
           <span>הצוות</span>
           <span className="tag">אנשים בדיוניים · הדגמה</span>
         </div>

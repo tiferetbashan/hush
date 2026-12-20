@@ -8,7 +8,6 @@ import Market from "@/components/sections/Market";
 import Team from "@/components/sections/Team";
 import Round from "@/components/sections/Round";
 import Footer from "@/components/Footer";
-import SilenceMeter from "@/components/SilenceMeter";
 
 import { site } from "@/lib/content";
 
@@ -38,7 +37,6 @@ export default function Home() {
         <Round />
       </main>
       <Footer />
-      <SilenceMeter />
     </>
   );
 }

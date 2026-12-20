@@ -35,7 +35,7 @@ export default function Numbers() {
         <div className="head-row">
           <div>
             <div className="zone-label" style={{ marginBottom: 14 }}>
-              <span className="mono">14 dB</span>
+              <span className="mono">DATA</span>
               <span>אב-הטיפוס</span>
             </div>
             <h2 id="numbers-title" className="sub" style={{ margin: 0 }}>מה כבר נמדד באב-טיפוס 1</h2>

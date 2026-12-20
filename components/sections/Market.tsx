@@ -29,7 +29,7 @@ export default function Market() {
       <Marks db={6} log="MARKET MODEL v3 · 2026 · DEMO DATA" />
       <div className="wrap">
         <div className="zone-label">
-          <span className="mono">6 dB</span>
+          <span className="mono">MARKET</span>
           <span>השוק</span>
         </div>
         <div className="grid">

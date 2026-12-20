@@ -61,7 +61,7 @@ export default function Moment() {
     <section className="moment" id="moment" ref={root} aria-labelledby="moment-title">
       <div className="sticky">
         <div className="lbl zone-label" style={{ marginBottom: 0 }}>
-          <span className="mono">30 dB</span>
+          <span className="mono">TAKEOFF</span>
           <span>ההמראה</span>
         </div>
         <div className="alt" aria-hidden="true">

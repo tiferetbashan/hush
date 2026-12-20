@@ -167,6 +167,7 @@ img, svg, canvas { display: block; }
 .loader .db small { font-family: var(--f-read); font-size: 0.12em; color: var(--signal); margin-inline-start: 8px; }
 .loader .line { position: absolute; bottom: 22svh; inset-inline: 30%; height: 1.5px; background: var(--foam-12); }
 .loader .line i { position: absolute; inset-block: 0; left: 0; width: 100%; background: var(--signal); transform-origin: left; transform: scaleX(0); }
+.loader .cap { position: absolute; top: calc(50% + clamp(72px, 12vw, 140px)); left: 50%; translate: -50% 0; font-size: 13px; letter-spacing: 0.2em; color: var(--foam-70); }
 .loader .skipl { position: absolute; bottom: var(--s-in); inset-inline-start: var(--s-in); }
 /* יציאה: המסך עולה כמו וילון, לא נמס (כך ה-0 לא מרחף מעל הכותרת) */
 .loader { clip-path: inset(0 0 0 0); }
@@ -223,30 +224,6 @@ img, svg, canvas { display: block; }
   .site-header .wordmark { font-size: 24px !important; }
 }
 
-/* ============ מד השקט ============ */
-.meter {
-  position: fixed; left: var(--s-in); bottom: var(--s-in); z-index: 80;
-  display: grid; justify-items: start; gap: 6px; pointer-events: none; direction: ltr;
-  transition: color var(--d-base), opacity var(--d-slow) var(--ease-settle), transform var(--d-slow) var(--ease-settle);
-}
-.meter.rest { opacity: 0; transform: translateY(12px); }
-/* מעל אזור השוק הבהיר: המד מתהפך לכהה */
-.meter.on-light { color: var(--chamber); }
-.meter.on-light .bars i { background: rgb(14 26 43 / 0.45); }
-.meter.on-light .val small { color: var(--chamber); }
-.meter .val { font-family: var(--f-shout); font-weight: 700; font-size: 64px; line-height: 0.8; font-variant-numeric: tabular-nums; }
-.meter .val small { font-family: var(--f-read); font-size: 14px; color: var(--signal); margin-left: 4px; }
-.meter .bars { display: flex; gap: 3px; align-items: flex-end; height: 22px; }
-.meter .bars i { width: 4px; background: var(--foam-40); transition: height 0.12s linear, background var(--d-fast); }
-.meter .what { font-size: 13px; color: var(--foam-70); direction: rtl; }
-.meter.on-light .what { color: var(--chamber); }
-.meter .hint { font-size: 13px; color: var(--foam-70); direction: rtl; transition: opacity var(--d-base); }
-.meter.zero .bars i { background: var(--signal); }
-/* בטלפון אין מקום פנוי בפינה שלא יעלה על טקסט: הדציבלים עוברים לפרק בהדר */
-@media (max-width: 767px) {
-  .meter { display: none; }
-}
-
 /* ============ אזורים ============ */
 section { position: relative; }
 .zone { padding-block: var(--s-out); }
@@ -291,7 +268,6 @@ section { position: relative; }
 .hero .lead { max-width: 40ch; font-size: clamp(17px, 1.35vw, 21px); line-height: 1.5; color: var(--foam-70); margin: 0; }
 .hero .lead b { color: var(--foam); }
 .hero .ctas { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
-.hero .hero-space { width: 120px; } /* המקום של מד השקט */
 @media (max-width: 767px) {
   .hero h1 { font-size: min(27vw, 16svh); line-height: 0.8; margin-top: 44px; }
   .hero .car-wrap { inset-inline: 0; bottom: clamp(200px, 30svh, 260px); height: 20svh; }
@@ -299,8 +275,7 @@ section { position: relative; }
   .hero .lead { font-size: 16px; }
   .hero .ctas { flex-direction: column; }
   .hero .ctas .btn { width: 100%; }
-  .hero .hero-space { display: none; }
-}
+  }
 @media (prefers-reduced-motion: no-preference) {
   html.js .hero .car-move { animation: car-rise 1.4s var(--ease-settle) both; animation-delay: var(--enter-delay, 0.2s); }
   html.js .hero .air { animation: air-on 0.8s var(--ease-settle) both; animation-delay: calc(var(--enter-delay, 0.2s) + 0.5s); transform-origin: 50% 50%; transform-box: fill-box; }
@@ -334,6 +309,51 @@ section { position: relative; }
   html.js .speed { filter: blur(10px); letter-spacing: 0.12em; opacity: 0.5; transition: filter 1.2s var(--ease-settle), letter-spacing 1.2s var(--ease-settle), opacity 1.2s var(--ease-settle); }
   html.js .speed.in { filter: none; letter-spacing: 0; opacity: 1; }
 }
+/* --- סרגל הרעש: המקום היחיד שמסביר דציבלים --- */
+.ruler { margin-top: var(--s-out); display: grid; gap: var(--s-group); }
+.ruler-head { display: flex; justify-content: space-between; align-items: end; gap: 12px 40px; flex-wrap: wrap; }
+.ruler-head p { margin: 0; max-width: 40ch; color: var(--foam-70); }
+.ruler-scale { position: relative; height: 300px; }
+.ruler .wedge { position: absolute; inset-inline: 0; top: 50%; translate: 0 -50%; width: 100%; height: 64px; fill: var(--foam-12); }
+.ruler ol { list-style: none; margin: 0; padding: 0; }
+.ruler li { position: absolute; inset-inline-start: calc(var(--x) * 1%); top: 50%; width: 0; }
+/* קו מידה דק שחוצה את הטריז */
+.ruler li::before { content: ""; position: absolute; inset-inline-start: 0; width: 1.5px; height: 84px; top: -42px; background: var(--foam-40); }
+/* המספר והתווית יחד, כך שתווית ארוכה נשברת לשורות ולא עולה על השכנה */
+.ruler li .lab { position: absolute; inset-inline-start: 10px; display: flex; flex-direction: column; gap: 8px; width: max-content; max-width: max(130px, 15vw); }
+.ruler li.up .lab { bottom: 48px; }
+.ruler li.down .lab { top: 48px; flex-direction: column-reverse; }
+.ruler li.end .lab { inset-inline-start: auto; inset-inline-end: 10px; align-items: flex-end; text-align: end; }
+.ruler li .v { font-family: var(--f-shout); font-weight: 700; font-size: clamp(44px, 4.4vw, 64px); line-height: 0.8; }
+.ruler li .v small { font-family: var(--f-read); font-size: 13px; color: var(--foam-70); font-weight: 500; }
+.ruler li .t { font-size: 15px; color: var(--foam-70); }
+.ruler li .t b { color: var(--foam); }
+.ruler li.end::before { inset-inline-start: auto; inset-inline-end: 0; }
+/* HUSH על אפס: הנקודה היחידה בצהוב, עם קו האוויר */
+.ruler li.us::before { background: var(--signal); width: 2px; }
+.ruler li.us .v { color: var(--signal); }
+.ruler li.us .t b { color: var(--signal); }
+.ruler li.us::after { content: ""; position: absolute; inset-inline-start: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; background: var(--signal); box-shadow: 0 0 18px 4px var(--signal-20); }
+/* כניסה: מהרועש אל השקט, ו-HUSH נדלק אחרון */
+@media (prefers-reduced-motion: no-preference) {
+  html.js .ruler li { opacity: 0; transition: opacity 0.6s var(--ease-settle); transition-delay: calc(var(--i) * 0.14s + 0.2s); }
+  html.js .ruler .wedge { clip-path: inset(0 0 0 0); transition: clip-path 1.2s var(--ease-settle); }
+  html.js .ruler:not(.in) .wedge { clip-path: inset(0 100% 0 0); }
+  html.js .ruler.in li { opacity: 1; }
+}
+@media (max-width: 767px) {
+  .ruler-scale { height: auto; }
+  .ruler .wedge { display: none; }
+  .ruler ol { display: grid; gap: 0; }
+  .ruler li, .ruler li.end { position: relative; inset: auto; width: auto; display: grid; grid-template-columns: 92px 1fr; grid-template-rows: auto auto; column-gap: 14px; align-items: baseline; padding: 14px 0 18px; border-top: 1px solid var(--foam-12); }
+  .ruler li .lab { display: contents; }
+  .ruler li .v { font-size: 44px; grid-row: 1 / 3; }
+  /* בטלפון: פס שאורכו לפי הרעש, במקום הטריז */
+  .ruler li::before, .ruler li.end::before { position: static; grid-column: 2; grid-row: 2; height: 6px; width: max(6px, calc(var(--x) * 1% / 0.93)); max-width: 100%; border-radius: 3px; background: var(--foam-40); margin-top: 10px; }
+  .ruler li.us::before { background: var(--signal); width: 6px; }
+  .ruler li.us::after { display: none; }
+}
+
 @media (max-width: 900px) {
   .noise .grid { grid-template-columns: 1fr; }
   .noise .photo { max-width: 360px; justify-self: center; width: 100%; }

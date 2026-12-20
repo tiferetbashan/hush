@@ -13,7 +13,7 @@ const groupOf = (id: string) => {
 };
 
 /**
- * ניווט לפי פרקים בדציבלים (port-ChapterNav).
+ * ניווט לפי פרקים (port-ChapterNav). בלי מספרים: הדציבלים מוסברים רק בסרגל הרעש.
  * בטלפון: ההדר מציג כפתור עם הפרק הנוכחי, ולחיצה עליו פותחת את כל הפרקים.
  */
 export default function Header() {
@@ -77,7 +77,6 @@ export default function Header() {
         >
           {current ? (
             <>
-              <b className="mono">{current.db}</b>
               <span>{current.label}</span>
             </>
           ) : (
@@ -92,10 +91,8 @@ export default function Header() {
               <Link
                 href={link(c.id)}
                 aria-current={current?.id === c.id ? "true" : undefined}
-                aria-label={`${c.label}, ${c.db} דציבל`}
                 onClick={() => { setOpen(false); focusAfterJump(c.id); }}
               >
-                <b className="mono">{c.db}</b>
                 <span>{c.label}</span>
               </Link>
             </li>

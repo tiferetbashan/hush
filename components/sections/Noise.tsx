@@ -3,6 +3,7 @@ import { noise } from "@/lib/content";
 import { Pending } from "@/components/Brand";
 import { useInView } from "@/components/useInView";
 import Marks from "@/components/Marks";
+import NoiseRuler from "@/components/NoiseRuler";
 
 /** הרעש: המספרים מטושטשים כמו רעש ומתחדדים כשהם נכנסים (rb-speeding-text, מוסב). התמונה במסכה של קוץ קצף. */
 export default function Noise() {
@@ -12,13 +13,13 @@ export default function Noise() {
       <Marks db={96} log="REF · TRACKSIDE · 1.5 m · 130 dB(A)" />
       <div className="wrap">
         <div className="zone-label">
-          <span className="mono">96 dB</span>
+          <span className="mono">NOISE</span>
           <span>הבעיה</span>
         </div>
         <div className="grid">
           <div>
             <h2 id="noise-title" className={`giant-n speed ${inView ? "in" : ""}`}>
-              96<small className="mono">dB</small>
+              130<small className="mono">dB</small>
               <span className="sr-only"> דציבל</span>
             </h2>
             <p className="lede">{noise.lede}</p>
@@ -34,6 +35,7 @@ export default function Noise() {
           </div>
           <Pending className="photo" what="מסלול מירוץ רגיל באבק וגומי, דואוטון כחול לילה" />
         </div>
+        <NoiseRuler />
       </div>
     </section>
   );
