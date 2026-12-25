@@ -1,7 +1,8 @@
 "use client";
 import { market } from "@/lib/content";
 import { useInView } from "@/components/useInView";
-import { Pending } from "@/components/Brand";
+import Photo from "@/components/Photo";
+import circuit from "@/assets/img/market.webp";
 import Marks from "@/components/Marks";
 
 /** השוק: האזור הבהיר היחיד באתר. ספרות מתגלגלות כמו מונה של מכשיר (rb-Counter, מוסב). */
@@ -43,7 +44,7 @@ export default function Market() {
             </h2>
             <p className="cap">{market.cap}</p>
             <span className="tag" style={{ marginTop: 14 }}>נתון בדיוני</span>
-            <Pending className="visual" what="מסלול פרטי ליד עיר בלילה, מבט מלמעלה" />
+            <Photo className="visual" src={circuit} alt="מסלול מירוץ פרטי מואר בלילה, ליד עיר, במבט מלמעלה" sizes="(max-width: 900px) 100vw, 50vw" />
           </div>
           <ol className="segs">
             {market.segs.map((s) => (

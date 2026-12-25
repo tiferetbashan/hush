@@ -1,7 +1,9 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import Footer from "@/components/Footer";
-import { CarSvg, Pending } from "@/components/Brand";
+import { CarSvg } from "@/components/Brand";
+import Photo from "@/components/Photo";
+import underbody from "@/assets/img/underbody.webp";
 import Stamp from "@/components/Stamp";
 import Marks from "@/components/Marks";
 import MeetButton from "@/components/MeetButton";
@@ -57,7 +59,7 @@ export default function Technology() {
               <span className="micro" style={{ alignSelf: "center" }}>הנייר הטכני (PDF) נשלח יחד עם המצגת.</span>
             </div>
           </div>
-          <Pending className="tech-visual" what="תקריב ענק של הגחון ומגנטי הריחוף, אור צהוב מלמטה" />
+          <Photo className="tech-visual" src={underbody} alt="תקריב של גחון המכונית: שלוש שורות מגנטים באור צהוב" sizes="(max-width: 900px) 100vw, 45vw" />
         </section>
 
         {/* תוכן עניינים: העמוד ארוך, וכל משקיע מחפש משהו אחר */}
@@ -153,7 +155,7 @@ export default function Technology() {
                   <span className="mono">{i + 1}</span>
                   <span className="step-t">{s.t}</span>
                   <span className="step-car" aria-hidden="true" style={{ ["--lift" as string]: `${-s.lift}px`, ["--air" as string]: s.air }}>
-                    <CarSvg label={false} />
+                    <CarSvg label={false} air={s.air > 0} />
                   </span>
                 </li>
               ))}

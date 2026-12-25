@@ -1,7 +1,13 @@
 import { team } from "@/lib/content";
-import { Pending } from "@/components/Brand";
+import Photo from "@/components/Photo";
+import noa from "@/assets/img/noa.webp";
+import ido from "@/assets/img/ido.webp";
+import maya from "@/assets/img/maya.webp";
 import RowDots from "@/components/RowDots";
 import Marks from "@/components/Marks";
+
+/** לפי הסדר של team ב-lib/content.ts */
+const portraits = [noa, ido, maya];
 
 /** הצוות: שלושה כרטיסים בגבהים שונים, כאילו מרחפים. בריחוף עולים 14 פיקסלים וקו האוויר נדלק. */
 export default function Team() {
@@ -18,9 +24,9 @@ export default function Team() {
           שלושה מהנדסים ששנים בנו דברים שמרחפים
         </h2>
         <ul className="cards" id="team-cards" style={{ listStyle: "none", margin: 0 }} data-layout-ok="בטלפון: שורה שגוללים לצד">
-          {team.map((p) => (
+          {team.map((p, i) => (
             <li className="card" key={p.name}>
-              <Pending className="photo" what={`דיוקן בדיוני, אותו אור עליון: ${p.name}`} />
+              <Photo className="photo" src={portraits[i]} alt={`${p.name}, ${p.role}`} sizes="(max-width: 767px) 80vw, 30vw" />
               <div>
                 <h3>{p.name}</h3>
                 <p>

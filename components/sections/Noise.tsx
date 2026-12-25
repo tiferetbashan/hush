@@ -1,6 +1,7 @@
 "use client";
 import { noise } from "@/lib/content";
-import { Pending } from "@/components/Brand";
+import Photo from "@/components/Photo";
+import track from "@/assets/img/noise.webp";
 import { useInView } from "@/components/useInView";
 import Marks from "@/components/Marks";
 import NoiseRuler from "@/components/NoiseRuler";
@@ -33,7 +34,7 @@ export default function Noise() {
             </ul>
             <p className="micro" style={{ marginTop: 14 }}>כל הנתונים בדיוניים.</p>
           </div>
-          <Pending className="photo" what="מסלול מירוץ רגיל באבק וגומי, דואוטון כחול לילה" />
+          <Photo className="photo" src={track} alt="מסלול מירוץ רגיל אחרי נסיעה: סימני צמיגים, שאריות גומי ואבק באוויר" sizes="(max-width: 900px) 360px, 42vw" />
         </div>
         <NoiseRuler />
       </div>

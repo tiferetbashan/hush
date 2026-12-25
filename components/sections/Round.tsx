@@ -1,5 +1,6 @@
 import { round } from "@/lib/content";
-import { Pending } from "@/components/Brand";
+import Photo from "@/components/Photo";
+import proto from "@/assets/img/round.webp";
 import DeckForm from "@/components/DeckForm";
 import Marks from "@/components/Marks";
 
@@ -32,7 +33,7 @@ export default function Round() {
               ))}
             </div>
             <span className="tag" style={{ marginTop: 18 }}>סבב בדיוני · הדגמה</span>
-            <Pending className="visual" what="אב-טיפוס 2 בחדר אל-הד, מבט מלפנים, אור צהוב מתחת לגחון" />
+            <Photo className="visual" src={proto} alt="הדמיה של אב-טיפוס 2 מרחף בחדר אל-הד, מבט מלפנים, אור צהוב מתחת לגחון" sizes="(max-width: 900px) 100vw, 46vw" position="50% 62%" />
           </div>
           <DeckForm title="לקבל את המצגת למייל" />
         </div>

@@ -5,12 +5,14 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { moment } from "@/lib/content";
 import { CarSvg } from "@/components/Brand";
+import Photo from "@/components/Photo";
+import circuit from "@/assets/img/takeoff.webp";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
  * הרגע, אפקט החתימה: גלילה נעוצה (sticky ב-CSS, ההתקדמות מ-ScrollTrigger). המכונית עולה מהמסלול,
- * הצל נשאר על האספלט, והמכונית עוברת מול המילים. כשיגיעו הפריימים מ-Magnific זה יהפוך ל-FilmScroll.
+ * הצל נשאר על האספלט, והמכונית עוברת מול המילים.
  */
 export default function Moment() {
   const root = useRef<HTMLElement>(null);
@@ -74,11 +76,10 @@ export default function Moment() {
         <h2 id="moment-title" className="words">{moment.words}</h2>
         <div className="shadow" aria-hidden="true" />
         <div className="car" aria-hidden="true">
-          <CarSvg label={false} />
+          <CarSvg label={false} air={false} />
         </div>
-        <div className="track" aria-hidden="true" />
+        <Photo className="track" src={circuit} alt="" sizes="max(100vw, 178vh)" position="50% 100%" />
         <p className="tail">{moment.tail}</p>
-        <span className="tag pending-note">טיוטה · סרט ההמראה יגיע מ-Magnific</span>
       </div>
     </section>
   );

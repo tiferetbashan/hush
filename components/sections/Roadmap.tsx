@@ -4,7 +4,8 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import { roadmap } from "@/lib/content";
-import { Pending } from "@/components/Brand";
+import Photo from "@/components/Photo";
+import league from "@/assets/img/league.webp";
 
 gsap.registerPlugin(ScrollTrigger, useGSAP);
 
@@ -67,7 +68,7 @@ export default function Roadmap() {
               <li key={s.y} className={`stop ${s.now ? "now" : ""}`}>
                 <span className="y">{s.y}</span>
                 <div>
-                  {s.y === "2030" && <Pending what="מסלול הליגה בלילה, קטע רמפה מגנטית באור צהוב" style={{ marginBottom: 16 }} />}
+                  {s.y === "2030" && <Photo className="league" src={league} alt="מכונית מרחפת מעל רמפה מגנטית מוארת בצהוב, במסלול הליגה בלילה" sizes="(max-width: 767px) 100vw, 44vw" />}
                   <p>{s.t}</p>
                   {s.now && <span className="tag" style={{ marginTop: 12, borderColor: "var(--signal)", color: "var(--signal)" }}>← הסבב הזה</span>}
                 </div>

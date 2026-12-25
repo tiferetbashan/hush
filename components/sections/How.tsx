@@ -2,7 +2,8 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { how } from "@/lib/content";
-import { Pending } from "@/components/Brand";
+import Photo from "@/components/Photo";
+import underbody from "@/assets/img/underbody.webp";
 import Marks from "@/components/Marks";
 
 /**
@@ -161,7 +162,7 @@ export default function How() {
         </div>
         <div className="stage" ref={stage}>
           <canvas ref={cv} aria-hidden="true" />
-          <Pending className="underbody" what="תקריב ענק של הגחון ומגנטי הריחוף" />
+          <Photo className="underbody" src={underbody} alt="תקריב של גחון המכונית: שלוש שורות מגנטים באור צהוב" sizes="(max-width: 900px) 70vw, 46vw" position="50% 60%" />
           {how.notes.map((n, i) => (
             <div key={n.t} className="note" style={pos[i]}>
               <span className="dot" aria-hidden="true" style={dots[i]} />
