@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSH · פריים ההירו</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Assistant:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --chamber:#0e1a2b;--foam:#ebe7dc;--signal:#f2c230;--chamber-deep:#0a1320;
+  --foam-70:rgb(235 231 220/.7);--foam-40:rgb(235 231 220/.4);--foam-12:rgb(235 231 220/.12);
+  --f-shout:'Karantina',sans-serif;--f-talk:'Assistant',sans-serif;--f-read:'IBM Plex Mono',monospace;
+  --s-in:clamp(22px,4vw,56px);--s-group:clamp(20px,3vw,44px);--s-item:12px;--r-btn:4px;
+  --foam-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 24L12 0l12 24z' fill='%2314243a'/%3E%3Cpath d='M12 0l12 24H12z' fill='%230a1320'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chamber);color:var(--foam);font-family:var(--f-talk)}
+.mono{font-family:var(--f-read);font-weight:500;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
+.skip{position:absolute;top:-60px}
+
+/* ההדר + ההירו = מסך אחד */
+.screen{height:100svh;min-height:560px;display:grid;grid-template-rows:auto 1fr;position:relative;overflow:hidden;isolation:isolate}
+.screen::before{content:"";position:absolute;inset:0;background:var(--foam-pattern) 0 0/24px;z-index:-3;
+  -webkit-mask:linear-gradient(to bottom,#000 0%,rgb(0 0 0/.55) 45%,transparent 80%);mask:linear-gradient(to bottom,#000 0%,rgb(0 0 0/.55) 45%,transparent 80%)}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:20px var(--s-in)}
+.wordmark{display:inline-flex;align-items:center;gap:.28em;direction:ltr;font-family:var(--f-shout);font-weight:700;font-size:30px;line-height:1;letter-spacing:.08em}
+.wordmark svg{height:.82em;width:auto}
+nav ul{display:flex;gap:28px;list-style:none;font-size:16px}
+nav a{color:var(--foam-70);text-decoration:none}
+nav a b{font-family:var(--f-read);font-size:11px;color:var(--signal);font-weight:500;margin-inline-end:6px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;font:700 17px/1 var(--f-talk);padding:17px 22px;border-radius:var(--r-btn);background:var(--signal);color:var(--chamber);text-decoration:none;white-space:nowrap}
+.btn.sm{padding:13px 18px;font-size:15px}
+.btn.ghost{background:transparent;color:var(--foam);box-shadow:inset 0 0 0 1.5px var(--foam-40)}
+
+.hero{position:relative;padding:0 var(--s-in) var(--s-in);display:grid;grid-template-columns:1fr auto;grid-template-rows:auto 1fr auto;column-gap:var(--s-group)}
+.kicker{grid-column:1/-1;display:flex;gap:18px;font-size:12px;color:var(--foam-40);padding-block:clamp(8px,2svh,24px) 10px}
+.kicker span:first-child{color:var(--signal)}
+h1{grid-column:1/-1;font-family:var(--f-shout);font-weight:700;font-size:min(15.5vw,33svh);line-height:.78;letter-spacing:0;position:relative;z-index:1}
+h1 em{font-style:normal;color:var(--signal)}
+
+/* המכונית עולה על השורה השנייה של הכותרת */
+.car{position:absolute;z-index:2;inset-inline:6%;bottom:clamp(170px,28svh,290px);height:min(36svh,28vw);pointer-events:none}
+.car svg{width:100%;height:100%;display:block;overflow:visible}
+.draft{position:absolute;bottom:0;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:11px;font-weight:700;background:var(--chamber-deep);color:var(--signal);border:1px dashed rgb(242 194 48/.5);padding:3px 8px;border-radius:2px}
+
+.bottom{grid-column:1/-1;align-self:end;display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-group);position:relative;z-index:3}
+.lead{max-width:40ch;font-size:clamp(17px,1.35vw,21px);line-height:1.5;color:var(--foam-70)}
+.lead b{color:var(--foam)}
+.ctas{display:flex;gap:10px;margin-top:18px}
+.meter{display:grid;justify-items:end;gap:6px;text-align:left}
+.meter .db{font-family:var(--f-shout);font-weight:700;font-size:64px;line-height:.8}
+.meter .db small{font-family:var(--f-read);font-size:14px;color:var(--signal);margin-inline-start:4px}
+.meter .bars{display:flex;gap:3px;align-items:flex-end;height:22px;direction:ltr}
+.meter .bars i{width:4px;background:var(--foam-40)}
+.meter .hint{font-size:12px;color:var(--foam-40)}
+
+@media (max-width:760px){
+  header nav, header .btn{display:none}
+  header{padding-block:16px}
+  header::after{content:"";width:26px;height:12px;border-block:1.5px solid var(--foam)}
+  h1{font-size:min(27vw,16svh);line-height:.8}
+  .kicker{font-size:11px;padding-block:6px 10px}
+  .car{inset-inline:0;bottom:clamp(220px,32svh,270px);height:20svh}
+  .bottom{flex-direction:column;align-items:stretch;gap:14px}
+  .lead{font-size:16px}
+  .ctas{flex-direction:column;margin-top:14px}
+  .ctas .btn{width:100%;min-height:52px}
+  .meter{position:absolute;bottom:calc(100% + 8px);left:0;justify-items:start}
+  .meter .db{font-size:40px}
+  .meter .hint{display:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן</a>
+<div class="screen">
+  <header>
+    <span class="wordmark" aria-label="HUSH"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="8" height="34" fill="currentColor"/><rect x="29" y="3" width="8" height="34" fill="currentColor"/><rect x="14" y="14" width="12" height="7" fill="currentColor"/><rect x="14" y="24" width="12" height="1.6" fill="#f2c230"/></svg>HUSH</span>
+    <nav aria-label="ראשי"><ul>
+      <li><a href="#"><b>60</b>הטכנולוגיה</a></li><li><a href="#"><b>14</b>המספרים</a></li><li><a href="#">הצוות</a></li><li><a href="#"><b>0</b>הסבב</a></li>
+    </ul></nav>
+    <a class="btn sm" href="#">לבקש את המצגת <span aria-hidden="true">←</span></a>
+  </header>
+
+  <main class="hero" id="main">
+    <div class="kicker"><span class="mono">SEED ROUND · 2027</span><span>אתר הדגמה · נתונים בדיוניים</span></div>
+    <h1><em>0</em> דציבל<br>ב-300 קמ״ש</h1>
+
+    <div class="car" aria-hidden="true">
+      <svg viewBox="0 0 400 150" preserveAspectRatio="xMidYMax meet">
+        <defs>
+          <linearGradient id="lit" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f2c230" stop-opacity=".5"/><stop offset=".3" stop-color="#1b2a40"/><stop offset="1" stop-color="#09111d"/></linearGradient>
+          <radialGradient id="sh" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
+        </defs>
+        <!-- קווי שדה (טיוטה ל-FluxLines), רק סביב הגחון -->
+        <g fill="none" stroke="#f2c230" stroke-opacity=".22" stroke-width=".6">
+          <path d="M70,112 C110,150 290,150 330,112"/><path d="M80,112 C120,140 280,140 320,112"/><path d="M95,112 C130,131 270,131 305,112"/>
+          <path d="M70,112 C40,128 20,140 0,142"/><path d="M330,112 C360,128 380,140 400,142"/>
+        </g>
+        <ellipse cx="205" cy="146" rx="175" ry="5" fill="url(#sh)"/>
+        <g transform="translate(0,22)">
+          <path d="M18,74 L40,62 Q70,54 120,50 L168,33 Q200,25 240,27 L292,33 Q332,39 362,52 L386,60 Q394,66 389,74 Z" fill="url(#lit)"/>
+          <path d="M176,36 Q206,29 240,31 L274,36 L264,46 L186,48 Z" fill="#2c3d57"/>
+          <circle cx="92" cy="76" r="15" fill="#060b13"/><circle cx="318" cy="76" r="15" fill="#060b13"/>
+          <circle cx="92" cy="76" r="15" fill="none" stroke="#f2c230" stroke-opacity=".45"/><circle cx="318" cy="76" r="15" fill="none" stroke="#f2c230" stroke-opacity=".45"/>
+        </g>
+        <rect x="50" y="111" width="310" height="1.5" fill="#f2c230"/>
+        <g font-family="IBM Plex Mono" font-size="7" fill="#f2c230" direction="ltr">
+          <line x1="372" y1="98" x2="372" y2="111" stroke="#f2c230" stroke-width=".7"/>
+          <text x="376" y="107">14 mm</text>
+        </g>
+      </svg>
+      <span class="draft">טיוטה · ההדמיה תגיע מ-Magnific</span>
+    </div>
+
+    <div class="bottom">
+      <div>
+        <p class="lead"><b>מכונית מירוץ שמרחפת על שדה מגנטי.</b> אין לה מגע עם הכביש, ולכן אי אפשר לשמוע אותה מגיעה.</p>
+        <div class="ctas">
+          <a class="btn" href="#">לבקש את המצגת <span aria-hidden="true">←</span></a>
+          <a class="btn ghost" href="#">איך היא מרחפת</a>
+        </div>
+      </div>
+      <div class="meter" aria-label="מד רעש: 96 דציבל">
+        <span class="db">96<small class="mono">dB</small></span>
+        <span class="bars" aria-hidden="true"><i style="height:30%"></i><i style="height:55%"></i><i style="height:80%"></i><i style="height:100%"></i><i style="height:70%"></i><i style="height:90%"></i><i style="height:45%"></i><i style="height:65%"></i></span>
+        <span class="hint">גללו כדי להשתיק ↓</span>
+      </div>
+    </div>
+  </main>
+</div>
+</body>
+</html>

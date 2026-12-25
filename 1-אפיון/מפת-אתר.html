@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSH · מפת אתר · 3 אפשרויות</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Assistant:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{--chamber:#0e1a2b;--deep:#0a1320;--foam:#ebe7dc;--signal:#f2c230;--foam-70:rgb(235 231 220/.7);--foam-40:rgb(235 231 220/.4);--foam-12:rgb(235 231 220/.12);
+  --f-shout:'Karantina',sans-serif;--f-talk:'Assistant',sans-serif;--f-read:'IBM Plex Mono',monospace;--r-tag:2px;--r-card:16px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--chamber);color:var(--foam);font-family:var(--f-talk);font-size:17px;line-height:1.55;padding:clamp(20px,4vw,56px)}
+.mono{font-family:var(--f-read);font-weight:500;direction:ltr;unicode-bidi:isolate}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-block-end:44px}
+.top h1{font-family:var(--f-shout);font-weight:700;font-size:clamp(64px,8vw,128px);line-height:.8}
+.top h1 em{font-style:normal;color:var(--signal)}
+.top p{max-width:50ch;color:var(--foam-70)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border:1px solid var(--foam-40);color:var(--foam-70);border-radius:var(--r-tag);padding:2px 8px;margin-block-end:14px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:14px;color:var(--foam-70);margin-block-end:24px}
+.legend span{display:inline-flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;background:var(--signal);display:inline-block;flex:none}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+@media (max-width:1100px){.grid{grid-template-columns:1fr;max-width:680px}}
+.opt{border:1px solid var(--foam-12);border-radius:var(--r-card);padding:24px;display:grid;gap:18px;background:var(--deep)}
+.opt.rec{border-color:var(--signal)}
+.head{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:end}
+.head .n{font-family:var(--f-shout);font-weight:700;font-size:96px;line-height:.75;color:var(--signal);grid-row:span 2}
+.head h2{font-family:var(--f-shout);font-weight:700;font-size:48px;line-height:.85}
+.head small{color:var(--foam-70);font-size:15px}
+.badge{justify-self:start;font-size:12px;font-weight:700;background:var(--signal);color:var(--chamber);padding:3px 10px;border-radius:999px}
+.idea{font-size:18px;line-height:1.45}
+.pages{display:grid;gap:10px}
+.page{border:1px solid var(--foam-12);border-radius:10px;padding:14px 16px;background:var(--chamber)}
+.page h3{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:18px;font-weight:700;margin-block-end:8px}
+.page h3 .mono{font-size:11px;color:var(--foam-40);font-weight:500}
+.page ol{list-style:none;display:grid;gap:4px;counter-reset:s}
+.page li{counter-increment:s;position:relative;padding-inline-start:32px;font-size:15px;color:var(--foam-70)}
+.page li::before{content:counter(s,decimal-leading-zero);position:absolute;inset-inline-start:0;top:3px;font-family:var(--f-read);font-size:11px;color:var(--foam-40)}
+.page li b{color:var(--foam);font-weight:700}
+.page li .dot{margin-inline-start:8px;vertical-align:middle}
+.page.gate{border-style:dashed;border-color:var(--signal)}
+.arrow{text-align:center;font-size:13px;color:var(--signal);font-family:var(--f-read)}
+.util{font-size:13px;color:var(--foam-40);border-top:1px solid var(--foam-12);padding-top:10px}
+.pc{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:15px}
+.pc div{border-top:1.5px solid var(--foam-40);padding-top:8px}
+.pc div.plus{border-color:var(--signal)}
+.pc b{display:block;font-size:12px;color:var(--foam-40);margin-block-end:4px}
+.pc ul{list-style:none;display:grid;gap:4px}
+.fit{font-size:15px;color:var(--foam-70)}
+.fit b{color:var(--foam)}
+table{width:100%;border-collapse:collapse;margin-block-start:48px;font-size:16px}
+th,td{padding:12px;border-bottom:1px solid var(--foam-12);text-align:start}
+th{font-size:13px;color:var(--foam-40);font-weight:400}
+td.y{color:var(--signal);font-weight:700}
+.note{margin-block-start:40px;max-width:72ch}
+.note h2{font-family:var(--f-shout);font-weight:700;font-size:56px;line-height:.85;margin-block-end:12px}
+.note li{margin-block-end:8px}
+footer{margin-block-start:48px;font-size:13px;color:var(--foam-40)}
+.wrap-t{overflow-x:auto}
+</style>
+</head>
+<body>
+<header class="top">
+  <div>
+    <span class="tag">פרויקט הדגמה · שלב מפת האתר</span>
+    <h1>מפת אתר<br><em>3 אפשרויות</em></h1>
+  </div>
+  <p>שלוש דרכים לסדר את אותו תוכן. כל אפשרות מראה אילו עמודים יש באתר ומה יש בכל עמוד לפי הסדר. עדיין לא עיצוב, רק מבנה. בוחרים אחת או מערבבים.</p>
+</header>
+
+<div class="legend">
+  <span><i class="dot"></i>מקום של הפעולה הראשית (לבקש את המצגת או לקבוע פגישה)</span>
+  <span><span class="mono" style="color:var(--foam-40)">01</span> סדר האזורים בעמוד</span>
+</div>
+
+<main class="grid">
+
+  <!-- 1 -->
+  <section class="opt rec" aria-labelledby="o1">
+    <div class="head"><span class="n">1</span><h2 id="o1">הסרט</h2><small>עמוד אחד ארוך שמספר סיפור בגלילה</small></div>
+    <span class="badge">ההמלצה שלי</span>
+    <p class="idea">כל הפיץ' בעמוד אחד, מההירו ועד הסבב. הגלילה היא הסרט: הרעש של העולם יורד מ-96 ל-0 דציבל, ובאמצע המכונית ממריאה.</p>
+    <div class="pages">
+      <div class="page">
+        <h3>בית <span class="mono">/</span></h3>
+        <ol>
+          <li><b>הירו:</b> 0 דציבל ב-300 קמ״ש <i class="dot"></i></li>
+          <li><b>הרעש:</b> כמה עולים לספורט המוטורי חיכוך, צמיגים ורעש</li>
+          <li><b>איך זה עובד:</b> נסורת הברזל ותקריב של הגחון, עם הערות</li>
+          <li><b>הרגע:</b> המכונית ממריאה מהמסלול (אפקט החתימה)</li>
+          <li><b>המספרים:</b> 0 dB, 14 mm, 300 km/h, פטנטים</li>
+          <li><b>מפת דרכים:</b> מאב-טיפוס 1 ועד ליגה ב-2030</li>
+          <li><b>השוק:</b> למי נמכור ובכמה</li>
+          <li><b>הצוות:</b> מי בונה את זה (בדיוני)</li>
+          <li><b>הסבב:</b> כמה מגייסים ולמה, טופס מצגת ופגישה <i class="dot"></i></li>
+        </ol>
+      </div>
+    </div>
+    <p class="util">ועוד: תודה · הצהרת נגישות · פרטיות · 404</p>
+    <div class="pc">
+      <div class="plus"><b>בעד</b><ul><li>משקיע מבין את כל הסיפור בשתי דקות</li><li>הכי מתאים לרמת טירוף 2 ולסרט בגלילה</li><li>הכי מהיר לבנות</li></ul></div>
+      <div><b>נגד</b><ul><li>אין עומק למשקיע הטכני</li><li>חלש בגוגל: עמוד אחד, מילת מפתח אחת</li></ul></div>
+    </div>
+    <p class="fit"><b>מתאים אם</b> האתר הוא בעצם המצגת, והמטרה היא שמשקיע יבקש פגישה.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="opt" aria-labelledby="o2">
+    <div class="head"><span class="n">2</span><h2 id="o2">החברה</h2><small>אתר סטארטאפ קלאסי, עמוד לכל נושא</small></div>
+    <p class="idea">דף הבית הוא הלובי עם טעימה מכל דבר, וכל נושא מקבל עמוד מלא משלו. מבנה מוכר, והיצירתיות בפרטים.</p>
+    <div class="pages">
+      <div class="page"><h3>בית <span class="mono">/</span></h3><ol>
+        <li><b>הירו</b> <i class="dot"></i></li><li>הטכנולוגיה בקצרה ← עמוד</li><li>המספרים</li><li>אב-הטיפוס ← עמוד</li><li>הצוות בקצרה ← עמוד</li><li><b>סיום:</b> הזמנה למשקיעים <i class="dot"></i></li></ol></div>
+      <div class="page"><h3>טכנולוגיה <span class="mono">/technology</span></h3><ol>
+        <li>איך זה עובד (נסורת הברזל)</li><li>השוואה לגלגלים ולכנפיים</li><li>פטנטים</li><li>בטיחות</li><li>שאלות טכניות</li></ol></div>
+      <div class="page"><h3>אב-הטיפוס <span class="mono">/prototype</span></h3><ol>
+        <li>הסרט מהמסלול</li><li>נתוני בדיקות</li><li>ציר זמן של הבדיקות</li></ol></div>
+      <div class="page"><h3>החברה <span class="mono">/company</span></h3><ol>
+        <li>צוות ויועצים (בדיוני)</li><li>מפת דרכים</li><li>משרות</li></ol></div>
+      <div class="page"><h3>משקיעים <span class="mono">/investors</span></h3><ol>
+        <li>הסבב ושימוש בכספים</li><li>השוק</li><li><b>טופס מצגת</b> <i class="dot"></i></li><li><b>קביעת פגישה</b> <i class="dot"></i></li></ol></div>
+    </div>
+    <p class="util">ועוד: תודה · הצהרת נגישות · פרטיות · 404</p>
+    <div class="pc">
+      <div class="plus"><b>בעד</b><ul><li>עומק לכל קהל: משקיע, עיתונאי, מהנדס</li><li>חזק בגוגל</li><li>אפשר לגדול אחר כך</li></ul></div>
+      <div><b>נגד</b><ul><li>הסיפור מתפזר על פני 5 עמודים</li><li>הכי הרבה עבודה</li><li>נראה כמו כל סטארטאפ</li></ul></div>
+    </div>
+    <p class="fit"><b>מתאים אם</b> האתר צריך לשרת גם גיוס עובדים ועיתונות, ולא רק משקיעים.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="opt" aria-labelledby="o3">
+    <div class="head"><span class="n">3</span><h2 id="o3">חדר המשקיעים</h2><small>טיזר קצר, ומאחוריו חדר סגור</small></div>
+    <p class="idea">דף הבית רק מסקרן. כדי לראות הכל, המשקיע משאיר פרטים ו"נכנס לחדר". בחדר הפרקים ממוספרים בדציבלים, ויורדים מ-96 עד 0.</p>
+    <div class="pages">
+      <div class="page"><h3>בית · הטיזר <span class="mono">/</span></h3><ol>
+        <li><b>הירו:</b> 0 דציבל</li><li>30 שניות של המראה</li><li>3 מספרים</li><li><b>השער:</b> להיכנס לחדר (3 שדות) <i class="dot"></i></li></ol></div>
+      <div class="arrow">↓ אחרי השאר פרטים</div>
+      <div class="page gate"><h3>חדר המשקיעים <span class="mono">/room</span></h3><ol>
+        <li><b>96 dB</b> · הבעיה</li><li><b>60 dB</b> · הטכנולוגיה</li><li><b>30 dB</b> · אב-הטיפוס</li><li><b>14 dB</b> · השוק והמודל</li><li><b>0 dB</b> · הסבב, וקביעת פגישה ביומן <i class="dot"></i></li></ol></div>
+      <div class="page"><h3>הורדות <span class="mono">/room/files</span></h3><ol>
+        <li>מצגת המשקיעים (PDF)</li><li>הנייר הטכני</li></ol></div>
+    </div>
+    <p class="util">ועוד: תודה · הצהרת נגישות · פרטיות · 404</p>
+    <div class="pc">
+      <div class="plus"><b>בעד</b><ul><li>תחושה של בלעדיות</li><li>כל מי שנכנס כבר השאיר פרטים</li><li>הרעיון הכי זכיר</li></ul></div>
+      <div><b>נגד</b><ul><li>השער מבריח חלק מהמבקרים</li><li>הכי מורכב טכנית</li><li>באתר הדגמה השער יהיה טופס בלבד, בלי התחברות אמיתית</li></ul></div>
+    </div>
+    <p class="fit"><b>מתאים אם</b> חשוב לדעת מי הסתכל, ולמשקיעים מגיעים מקישור אישי.</p>
+  </section>
+</main>
+
+<div class="wrap-t">
+<table aria-label="השוואה">
+  <thead><tr><th></th><th>1 · הסרט</th><th>2 · החברה</th><th>3 · חדר המשקיעים</th></tr></thead>
+  <tbody>
+    <tr><th>עמודים לעיצוב</th><td class="y">1 + 4 עזר</td><td>5 + 4 עזר</td><td>3 + 4 עזר</td></tr>
+    <tr><th>זמן עד שמבינים את הפיץ'</th><td class="y">2 דקות</td><td>5 דקות ומעלה</td><td>30 שניות לטיזר, ואז כמה שרוצים</td></tr>
+    <tr><th>עומק טכני</th><td>בינוני</td><td class="y">גבוה</td><td class="y">גבוה</td></tr>
+    <tr><th>כמה פעמים מופיע הכפתור הראשי</th><td>2</td><td>4</td><td>2</td></tr>
+    <tr><th>מתאים לרמת טירוף 2</th><td class="y">מאוד</td><td>בינוני</td><td class="y">מאוד</td></tr>
+    <tr><th>מורכבות בנייה</th><td class="y">נמוכה</td><td>גבוהה</td><td>בינונית-גבוהה</td></tr>
+  </tbody>
+</table>
+</div>
+
+<section class="note">
+  <h2>מה אני ממליץ</h2>
+  <ul>
+    <li><b>אפשרות 1, "הסרט".</b> משקיע בהון סיכון רואה עשרות פיצ'ים בשבוע, ועמוד אחד שמספר סיפור שלם הוא הדרך הכי קצרה לפגישה. הדציבלים שיורדים לאפס עובדים הכי טוב כשהם ברצף אחד.</li>
+    <li><b>שילוב אפשרי:</b> הסרט של 1, ועוד עמוד <span class="mono">/technology</span> אחד מתוך 2 למשקיע הטכני שרוצה לצלול. זה מוסיף עמוד אחד בלבד.</li>
+    <li>את הפרקים בדציבלים מאפשרות 3 אפשר להכניס לסרט, ככותרות של האזורים.</li>
+  </ul>
+</section>
+
+<footer>HUSH היא חברה בדיונית. זהו אתר הדגמה, וכל הנתונים בו בדיוניים.</footer>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSH · תצוגה מקדימה · 3 כיוונים</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;900&family=Karantina:wght@700&family=Assistant:wght@400;700&family=Noto+Serif+Hebrew:wght@900&family=IBM+Plex+Sans+Hebrew:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  *{box-sizing:border-box;margin:0}
+  body{background:#f4f4f2;color:#16171a;font-family:Assistant,system-ui,sans-serif;font-size:17px;line-height:1.6;padding:clamp(20px,4vw,56px)}
+  .top{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-block-end:40px}
+  .top h1{font-family:Heebo;font-weight:900;font-size:clamp(34px,4.4vw,64px);line-height:.95;letter-spacing:-.01em}
+  .top p{max-width:52ch;color:#55585e}
+  .demo{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.04em;border:1px solid currentColor;border-radius:4px;padding:2px 8px;margin-block-end:12px}
+  .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+  @media (max-width:1100px){.grid{grid-template-columns:1fr;max-width:640px;margin-inline:auto}}
+  .dir{display:flex;flex-direction:column;gap:16px}
+  .dir-head{display:flex;align-items:baseline;gap:12px}
+  .dir-head .n{font-family:Heebo;font-weight:900;font-size:44px;line-height:1;color:#c9cac6}
+  .dir-head h2{font-family:Heebo;font-weight:900;font-size:26px;line-height:1.1}
+  .dir-head small{display:block;font-size:14px;color:#6b6e73;font-weight:400;font-family:Assistant}
+  .rec{font-size:12px;font-weight:700;background:#16171a;color:#fff;border-radius:999px;padding:3px 10px;margin-inline-start:auto;white-space:nowrap}
+
+  /* the taste */
+  .taste{position:relative;border-radius:24px;overflow:hidden;min-height:560px;display:flex;flex-direction:column;padding:28px;isolation:isolate}
+  .bar{display:flex;justify-content:space-between;align-items:center;font-size:13px}
+  .taste .sub{max-width:34ch;margin-block:14px 22px;font-size:16px;line-height:1.55}
+  .art{position:relative;flex:1;min-height:190px;margin-inline:-28px;margin-block:12px 20px}
+  .art svg{width:100%;height:100%;display:block}
+  .btn{display:inline-flex;align-items:center;gap:12px;font-weight:700;font-size:16px;padding:14px 22px;text-decoration:none;align-self:flex-start;transition:transform .3s cubic-bezier(.23,1,.32,1)}
+  .btn:hover{transform:translateY(-2px)}
+  .btn:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+
+  .spec{display:grid;grid-template-columns:1fr 1fr;gap:12px;font-size:14px}
+  .sw{display:flex;gap:6px}
+  .sw span{flex:1;height:56px;border-radius:12px;display:flex;align-items:flex-end;padding:6px 8px;font-size:11px;font-family:'IBM Plex Sans Hebrew';border:1px solid #0000001a}
+  .fontbox{border:1px solid #dcdcd8;border-radius:12px;padding:10px 12px;background:#fff}
+  .fontbox b{display:block;font-size:30px;line-height:1.05}
+  .spec>*{min-width:0}
+  @media (max-width:520px){.spec{grid-template-columns:1fr}.taste{padding:22px;min-height:0}.art{margin-inline:-22px}}
+  .fit{font-size:15px;color:#3d4045;border-inline-start:3px solid #d0d1cd;padding-inline-start:12px}
+
+  /* ---------- 1 · מנהרת רוח ---------- */
+  .d1{background:#eef0f2;color:#0e1116;font-family:Heebo}
+  .d1 h3{font-weight:900;font-size:clamp(46px,4.6vw,68px);line-height:.92;letter-spacing:-.02em}
+  .d1 .btn{background:#1446ff;color:#fff;border-radius:999px}
+  .d1 .btn i{width:26px;height:26px;border-radius:50%;background:#fff;color:#1446ff;display:grid;place-items:center;font-style:normal}
+  .d1 .sub{color:#3a3f47}
+  .logo1{font-family:Heebo;font-weight:900;font-size:26px;letter-spacing:.02em;position:relative;line-height:1;direction:ltr}
+  .logo1 .t,.logo1 .b{display:block}
+  .logo1 .b{position:absolute;inset:0;clip-path:inset(56% 0 0 0)}
+  .logo1 .t{clip-path:inset(0 0 44% 0);transform:translateY(-4px)}
+
+  /* ---------- 2 · 0 דציבל ---------- */
+  .d2{background:#0e1a2b;color:#ebe7dc;font-family:Assistant}
+  .d2 h3{font-family:Karantina;font-weight:700;font-size:clamp(84px,8.4vw,124px);line-height:.82;letter-spacing:0}
+  .d2 h3 em{font-style:normal;color:#f2c230}
+  .d2 .sub{color:#c3c3bd}
+  .d2 .btn{background:#f2c230;color:#0e1a2b;border-radius:4px}
+  .d2 .btn i{font-style:normal}
+  .logo2{display:flex;align-items:center;gap:10px;direction:ltr;font-family:Karantina;font-weight:700;font-size:34px;line-height:1;letter-spacing:.12em}
+  .logo2 sup{font-family:Assistant;font-size:11px;letter-spacing:.05em;color:#f2c230;align-self:flex-start}
+
+  /* ---------- 3 · שדה ---------- */
+  .d3{background:#d9ddd0;color:#151714;font-family:'IBM Plex Sans Hebrew'}
+  .d3 h3{font-family:'Noto Serif Hebrew';font-weight:900;font-size:clamp(40px,3.9vw,58px);line-height:1;letter-spacing:-.01em}
+  .d3 h3 em{font-style:normal;color:#c4221a}
+  .d3 .btn{background:#c4221a;color:#fff;border-radius:999px;padding-inline-end:10px}
+  .d3 .btn i{width:30px;height:30px;border-radius:50%;border:1.5px solid #fff;display:grid;place-items:center;font-style:normal}
+  .d3 .sub{color:#3b3f38}
+  .logo3{display:flex;align-items:center;gap:8px;direction:ltr;font-family:'IBM Plex Sans Hebrew';font-weight:600;font-size:20px;letter-spacing:.32em}
+
+  .note{margin-block-start:48px;max-width:70ch;font-size:16px}
+  .note h2{font-family:Heebo;font-weight:900;font-size:28px;margin-block-end:8px}
+  .note li{margin-block-end:6px}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div>
+    <span class="demo">פרויקט הדגמה · כל הנתונים בדיוניים</span>
+    <h1>HUSH<br>שלושה כיוונים</h1>
+  </div>
+  <p>שלב 4 מתוך 5: טעימה מכל כיוון. בכל אחד יש לוגו, שלושה צבעים, פונט, כפתור ותמונה. בוחרים אחד, או מערבבים (למשל "הצבעים של 1 עם הפונט של 3"), ואז נבנה ממנו מערכת עיצוב שלמה.</p>
+</header>
+
+<main class="grid">
+
+  <!-- 1 -->
+  <section class="dir" aria-labelledby="d1t">
+    <div class="dir-head"><span class="n">1</span><h2 id="d1t">מנהרת רוח<small>בטוח · אור יום של מעבדה</small></h2></div>
+    <div class="taste d1">
+      <div class="bar">
+        <div class="logo1" aria-label="HUSH"><span class="t">HUSH</span><span class="b" aria-hidden="true">HUSH</span></div>
+        <span>סבב Seed · 2027</span>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid meet">
+          <defs>
+            <radialGradient id="sh1" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#0e1116" stop-opacity=".28"/><stop offset="1" stop-color="#0e1116" stop-opacity="0"/></radialGradient>
+            <linearGradient id="body1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a3038"/><stop offset="1" stop-color="#0e1116"/></linearGradient>
+          </defs>
+          <line x1="0" y1="112" x2="400" y2="112" stroke="#0e1116" stroke-opacity=".18"/>
+          <ellipse cx="205" cy="113" rx="170" ry="7" fill="url(#sh1)"/>
+          <g transform="translate(0,-4)">
+            <path d="M18,74 L40,62 Q70,54 120,50 L168,33 Q200,25 240,27 L292,33 Q332,39 362,52 L386,60 Q394,66 389,74 Z" fill="url(#body1)"/>
+            <path d="M176,36 Q206,29 240,31 L274,36 L264,46 L186,48 Z" fill="#8fa2b8" opacity=".55"/>
+            <rect x="18" y="73" width="372" height="3" fill="#1446ff"/>
+            <circle cx="92" cy="76" r="15" fill="#0e1116"/><circle cx="92" cy="76" r="6" fill="#eef0f2" opacity=".4"/>
+            <circle cx="318" cy="76" r="15" fill="#0e1116"/><circle cx="318" cy="76" r="6" fill="#eef0f2" opacity=".4"/>
+          </g>
+          <g font-family="IBM Plex Sans Hebrew" font-size="9" fill="#0e1116">
+            <line x1="330" y1="88" x2="330" y2="111" stroke="#1446ff"/>
+            <line x1="325" y1="88" x2="335" y2="88" stroke="#1446ff"/><line x1="325" y1="111" x2="335" y2="111" stroke="#1446ff"/>
+            <text x="340" y="103" direction="ltr">14 mm</text>
+          </g>
+        </svg>
+      </div>
+      <h3>היא פשוט ממשיכה למעלה</h3>
+      <p class="sub">מכונית מירוץ שמרחפת על שדה מגנטי וממריאה מתוך הישורת, בלי כנפיים ובלי פרופלורים.</p>
+      <a class="btn" href="#">לקבוע פגישה <i aria-hidden="true">←</i></a>
+    </div>
+    <div class="spec">
+      <div class="sw"><span style="background:#eef0f2">EEF0F2</span><span style="background:#0e1116;color:#fff">0E1116</span><span style="background:#1446ff;color:#fff">1446FF</span></div>
+      <div class="fontbox" style="font-family:Heebo"><b style="font-weight:900">Heebo</b>Black לכותרות, Regular לטקסט</div>
+    </div>
+    <p class="fit"><b>למי:</b> משקיע שרוצה לראות מוצר הנדסי רציני, כמו דף של יצרנית רכב. צבע אחד מודגש, כפתור גלולה, הרבה אוויר. הלוגו חתוך באמצע: החצי העליון מרחף מעל התחתון.</p>
+  </section>
+
+  <!-- 2 -->
+  <section class="dir" aria-labelledby="d2t">
+    <div class="dir-head"><span class="n">2</span><h2 id="d2t">0 דציבל<small>נועז · חדר אל-הד</small></h2><span class="rec">ההמלצה שלי</span></div>
+    <div class="taste d2">
+      <div class="bar">
+        <div class="logo2" aria-label="HUSH 0dB">HUSH<sup>0dB</sup></div>
+        <span>מצגת משקיעים ↓</span>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg viewBox="0 0 400 130" preserveAspectRatio="xMidYMid slice">
+          <defs>
+            <pattern id="foam" width="20" height="20" patternUnits="userSpaceOnUse">
+              <rect width="20" height="20" fill="#0e1a2b"/>
+              <path d="M0,20 L10,0 L20,20 Z" fill="#14243a"/>
+              <path d="M10,0 L20,20 L10,20 Z" fill="#0b1524"/>
+            </pattern>
+            <linearGradient id="fade2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0e1a2b" stop-opacity="0"/><stop offset=".85" stop-color="#0e1a2b" stop-opacity="1"/></linearGradient>
+            <linearGradient id="lit2" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#f2c230" stop-opacity=".55"/><stop offset=".35" stop-color="#1d2b40"/><stop offset="1" stop-color="#0a1320"/></linearGradient>
+          </defs>
+          <rect width="400" height="130" fill="url(#foam)"/>
+          <rect width="400" height="130" fill="url(#fade2)"/>
+          <g transform="translate(0,6)">
+            <path d="M18,74 L40,62 Q70,54 120,50 L168,33 Q200,25 240,27 L292,33 Q332,39 362,52 L386,60 Q394,66 389,74 Z" fill="url(#lit2)"/>
+            <path d="M176,36 Q206,29 240,31 L274,36 L264,46 L186,48 Z" fill="#2c3d57"/>
+            <circle cx="92" cy="76" r="15" fill="#070d17"/><circle cx="318" cy="76" r="15" fill="#070d17"/>
+            <circle cx="92" cy="76" r="15" fill="none" stroke="#f2c230" stroke-opacity=".5" stroke-width="1"/>
+            <circle cx="318" cy="76" r="15" fill="none" stroke="#f2c230" stroke-opacity=".5" stroke-width="1"/>
+          </g>
+          <rect x="60" y="112" width="290" height="1.5" fill="#f2c230"/>
+        </svg>
+      </div>
+      <h3><em>0 דציבל</em><br>ב-300 קמ״ש</h3>
+      <p class="sub">ריחוף מגנטי מלא מבטל את המגע בכביש ואת רעש המנוע. זו מכונית המירוץ הראשונה שאי אפשר לשמוע מגיעה.</p>
+      <a class="btn" href="#">לבקש את מצגת המשקיעים <i aria-hidden="true">←</i></a>
+    </div>
+    <div class="spec">
+      <div class="sw"><span style="background:#0e1a2b;color:#ebe7dc">0E1A2B</span><span style="background:#ebe7dc">EBE7DC</span><span style="background:#f2c230">F2C230</span></div>
+      <div class="fontbox"><b style="font-family:Karantina;font-weight:700;font-size:38px">Karantina</b>לכותרות, ו-Assistant לטקסט</div>
+    </div>
+    <p class="fit"><b>למי:</b> משקיע שרואה מאות מצגות בשבוע וצריך לזכור אחת. כל האתר הוא חדר אל-הד, וקוצי הקצף שבולעים קול הם הצורה שחוזרת בכל מקום. מספר אחד ענק מוביל כל אזור. כפתור עם פינות כמעט ישרות, כמו מכשיר מדידה.</p>
+  </section>
+
+  <!-- 3 -->
+  <section class="dir" aria-labelledby="d3t">
+    <div class="dir-head"><span class="n">3</span><h2 id="d3t">השדה<small>מוזר · ספר פיזיקה שהתעורר</small></h2></div>
+    <div class="taste d3">
+      <div class="bar">
+        <div class="logo3" aria-label="HUSH">
+          <svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><rect x="3" y="3" width="4" height="22" fill="#c4221a"/><rect x="21" y="3" width="4" height="22" fill="#151714"/><path d="M7,14 C12,6 16,6 21,14 M7,14 C12,22 16,22 21,14 M7,14 L21,14" stroke="#151714" stroke-width="1.3" fill="none"/></svg>
+          HUSH
+        </div>
+        <span>N ← S</span>
+      </div>
+      <div class="art" aria-hidden="true">
+        <svg id="field" viewBox="0 0 400 130" preserveAspectRatio="xMidYMid meet">
+          <g id="filings" stroke="#151714" stroke-linecap="round"></g>
+          <g>
+            <path d="M18,74 L40,62 Q70,54 120,50 L168,33 Q200,25 240,27 L292,33 Q332,39 362,52 L386,60 Q394,66 389,74 Z" fill="#151714"/>
+            <path d="M176,36 Q206,29 240,31 L274,36 L264,46 L186,48 Z" fill="#d9ddd0" opacity=".25"/>
+            <rect x="60" y="74" width="40" height="4" fill="#c4221a"/><rect x="300" y="74" width="40" height="4" fill="#151714"/>
+            <circle cx="92" cy="76" r="15" fill="#151714"/><circle cx="318" cy="76" r="15" fill="#151714"/>
+          </g>
+        </svg>
+      </div>
+      <h3><em>14 מ״מ</em> של אוויר בינה לבין הכביש</h3>
+      <p class="sub">זה כל המרווח שצריך. שדה מגנטי מחזיק טון וחצי של מכונית מירוץ, וממשיך להחזיק גם כשהכביש נגמר.</p>
+      <a class="btn" href="#">לקבוע פגישה <i aria-hidden="true">←</i></a>
+    </div>
+    <div class="spec">
+      <div class="sw"><span style="background:#d9ddd0">D9DDD0</span><span style="background:#151714;color:#fff">151714</span><span style="background:#c4221a;color:#fff">C4221A</span></div>
+      <div class="fontbox"><b style="font-family:'Noto Serif Hebrew';font-weight:900">Noto Serif</b>לכותרות, ו-IBM Plex לטקסט</div>
+    </div>
+    <p class="fit"><b>למי:</b> משקיע טכני שרוצה להבין איך זה עובד. האתר נראה כמו ספר לימוד בפיזיקה: נסורת ברזל מציירת את השדה המגנטי סביב המכונית, והאדום של הקוטב הצפוני הוא הצבע המודגש. בגלילה השדה זז.</p>
+  </section>
+</main>
+
+<section class="note">
+  <h2>מה אני ממליץ</h2>
+  <ul>
+    <li><b>כיוון 2, "0 דציבל".</b> הוא היחיד שהופך את השם HUSH לעולם שלם: חדר שבולע כל קול, ובתוכו מכונית מירוץ שגם היא לא משמיעה קול. משקיע יזכור אותו גם אחרי עשרים מצגות.</li>
+    <li><b>כיוון 3</b> הכי חזק בהסבר הטכנולוגיה. אפשר לקחת ממנו את אזור "איך זה עובד", עם נסורת הברזל, לתוך כיוון 2.</li>
+    <li><b>כיוון 1</b> הכי בטוח. נכון אם המטרה היא להיראות כמו יצרנית רכב, אבל הוא הכי פחות זכיר.</li>
+    <li>התמונות כאן הן שרטוטים לטעימה. במערכת העיצוב נייצר הדמיות אמיתיות באותו אור.</li>
+  </ul>
+</section>
+
+<script>
+// נסורת ברזל: שדה של מגנט שנמתח לאורך תחתית המכונית (קוטב צפוני מלפנים, דרומי מאחור)
+(function(){
+  const g=document.getElementById('filings'); if(!g) return;
+  const N={x:80,y:78}, S={x:320,y:78};
+  let seed=7; const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+  let out='';
+  for(let i=0;i<1100;i++){
+    const x=rnd()*400, y=rnd()*130;
+    const f=(p,s)=>{const dx=x-p.x,dy=y-p.y,r=Math.max(Math.hypot(dx,dy),6);return [s*dx/r**3,s*dy/r**3]};
+    const a=f(N,1), b=f(S,-1); const ex=a[0]+b[0], ey=a[1]+b[1];
+    const m=Math.hypot(ex,ey); if(!m) continue;
+    const len=3.2, ux=ex/m*len, uy=ey/m*len;
+    const op=Math.min(.75, Math.max(.08, m*5200));
+    out+=`<line x1="${(x-ux).toFixed(1)}" y1="${(y-uy).toFixed(1)}" x2="${(x+ux).toFixed(1)}" y2="${(y+uy).toFixed(1)}" stroke-opacity="${op.toFixed(2)}" stroke-width=".7"/>`;
+  }
+  g.innerHTML=out;
+})();
+</script>
+</body>
+</html>

@@ -1,4 +1,8 @@
 @import "tailwindcss";
+/* מסמכי הפרויקט אינם קוד: Tailwind לא מחפש בהם מחלקות */
+@source not "../1-אפיון";
+@source not "../2-מיתוג";
+@source not "../frame";
 
 /* ============ HUSH · טוקנים (מתוך 2-מיתוג/מערכת-עיצוב.html) ============ */
 :root {

@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSH · מערכת עיצוב</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Assistant:wght@400;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* צבעים: 60 / 30 / 10 */
+  --chamber:#0e1a2b;      /* חדר אל-הד - רקע */
+  --foam:#ebe7dc;         /* קצף - טקסט ומשטחים */
+  --signal:#f2c230;       /* קו השדה - מודגש */
+  --chamber-deep:#0a1320; /* קוצי הקצף, הצד המוצל */
+  --chamber-lit:#14243a;  /* קוצי הקצף, הצד המואר */
+  --foam-70:rgb(235 231 220/.7);
+  --foam-40:rgb(235 231 220/.4);
+  --foam-12:rgb(235 231 220/.12);
+  --signal-20:rgb(242 194 48/.2);
+  --error:#ff7a66;
+
+  /* פונטים */
+  --f-shout:'Karantina',sans-serif;   /* צועק */
+  --f-talk:'Assistant',sans-serif;    /* מדבר */
+  --f-read:'IBM Plex Mono',monospace; /* מכשיר מדידה: רק מספרים ויחידות */
+
+  /* 5 גדלים */
+  --t-giant:clamp(96px,min(13vw,22svh),200px);
+  --t-head:clamp(52px,6vw,88px);
+  --t-sub:clamp(24px,2.4vw,34px);
+  --t-body:clamp(17px,1.25vw,19px);
+  --t-micro:13px;
+
+  /* 4 רווחים */
+  --s-out:clamp(96px,11vw,168px);
+  --s-in:clamp(22px,4vw,56px);
+  --s-group:clamp(28px,3vw,44px);
+  --s-item:12px;
+
+  /* פינות לפי תפקיד */
+  --r-tag:2px; --r-btn:4px; --r-card:16px; --r-frame:28px; --r-chip:999px;
+
+  /* תנועה */
+  --ease-settle:cubic-bezier(.23,1,.32,1);   /* "נחיתה" - כניסות וריחוף */
+  --ease-shift:cubic-bezier(.77,0,.175,1);   /* "מעבר" - בין מצבים */
+  --d-fast:.18s; --d-base:.5s; --d-slow:.9s;
+
+  --foam-pattern:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M0 24L12 0l12 24z' fill='%2314243a'/%3E%3Cpath d='M12 0l12 24H12z' fill='%230a1320'/%3E%3C/svg%3E");
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{background:var(--chamber);color:var(--foam);font-family:var(--f-talk);font-size:var(--t-body);line-height:1.6}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.skip{position:absolute;inset-inline-start:12px;top:-60px;background:var(--signal);color:var(--chamber);padding:10px 16px;border-radius:var(--r-btn);font-weight:700;z-index:100}
+.skip:focus{top:12px}
+.wrap{max-width:1360px;margin-inline:auto;padding-inline:var(--s-in)}
+.mono{font-family:var(--f-read);font-weight:500;letter-spacing:.02em;direction:ltr;unicode-bidi:isolate}
+.micro{font-size:var(--t-micro);color:var(--foam-70)}
+
+/* ניווט */
+.nav{position:sticky;top:0;z-index:50;background:rgb(14 26 43/.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--foam-12)}
+.nav .wrap{display:flex;align-items:center;gap:24px;height:64px}
+.nav ol{display:flex;gap:4px;list-style:none;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
+.nav a{display:block;padding:6px 10px;border-radius:var(--r-chip);text-decoration:none;font-size:14px;white-space:nowrap;color:var(--foam-70);transition:color var(--d-fast),background var(--d-fast)}
+.nav a:hover{color:var(--foam);background:var(--foam-12)}
+.nav a b{font-family:var(--f-read);font-weight:500;font-size:11px;color:var(--signal);margin-inline-end:4px}
+
+/* פתיחה */
+.cover{position:relative;min-height:calc(100svh - 64px);display:grid;align-content:end;padding-block:var(--s-in);overflow:hidden;isolation:isolate}
+.cover::before{content:"";position:absolute;inset:0;background:var(--foam-pattern);background-size:24px;z-index:-2;
+  -webkit-mask:linear-gradient(to bottom,#000 0%,transparent 70%);mask:linear-gradient(to bottom,#000 0%,transparent 70%)}
+.cover h1{font-family:var(--f-shout);font-weight:700;font-size:var(--t-giant);line-height:.8}
+.cover h1 em{font-style:normal;color:var(--signal)}
+.cover .row{display:flex;justify-content:space-between;align-items:flex-end;gap:var(--s-group);flex-wrap:wrap;margin-block-start:var(--s-group)}
+.cover p{max-width:46ch;color:var(--foam-70)}
+.corner{position:absolute;font-size:var(--t-micro);color:var(--foam-40)}
+.corner.tl{top:var(--s-in);inset-inline-end:var(--s-in)} .corner.tr{top:var(--s-in);inset-inline-start:var(--s-in)}
+
+/* שכבה */
+.layer{padding-block:var(--s-out);border-top:1px solid var(--foam-12);position:relative}
+.layer-head{display:grid;grid-template-columns:auto 1fr;gap:var(--s-item) var(--s-group);align-items:end;margin-block-end:var(--s-group)}
+.layer-head .num{font-family:var(--f-read);font-size:var(--t-micro);color:var(--signal);grid-column:1/-1}
+.layer-head h2{font-family:var(--f-shout);font-weight:700;font-size:var(--t-head);line-height:.85}
+.layer-head p{font-size:var(--t-sub);line-height:1.25;color:var(--foam-70);max-width:28ch;justify-self:end;text-align:end}
+@media (max-width:760px){.layer-head{grid-template-columns:1fr}.layer-head p{justify-self:start;text-align:start}}
+.panel{background:var(--chamber-deep);border:1px solid var(--foam-12);border-radius:var(--r-card);padding:var(--s-in)}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-item)}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-item)}
+@media (max-width:900px){.g3{grid-template-columns:1fr}}
+@media (max-width:700px){.g2{grid-template-columns:1fr}}
+.label{font-size:var(--t-micro);color:var(--foam-40);margin-block-end:var(--s-item);display:block}
+.zig{height:10px;background:linear-gradient(135deg,var(--chamber) 25%,transparent 25%) -5px 0/10px 10px,linear-gradient(225deg,var(--chamber) 25%,transparent 25%) -5px 0/10px 10px,var(--signal)}
+
+/* 1 · סמל */
+.logo-big{display:grid;place-items:center;min-height:340px;background:var(--chamber-deep);border-radius:var(--r-card);position:relative}
+.wordmark{display:inline-flex;align-items:center;gap:.28em;direction:ltr;font-family:var(--f-shout);font-weight:700;line-height:1;letter-spacing:.08em}
+.wordmark svg{height:.82em;width:auto}
+.wordmark sup{font-family:var(--f-read);font-size:.22em;letter-spacing:0;color:var(--signal);align-self:flex-start;margin-top:.1em}
+.clear{position:absolute;inset:18%;border:1px dashed var(--signal-20);border-radius:var(--r-tag)}
+.clear span{position:absolute;top:-22px;inset-inline-start:0;font-size:11px;color:var(--signal)}
+.versions{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-item)}
+.versions div{border-radius:var(--r-card);min-height:120px;display:grid;place-items:center;font-size:44px}
+.dont{display:grid;grid-template-columns:repeat(3,1fr);gap:var(--s-item)}
+.dont figure{border:1px solid var(--foam-12);border-radius:var(--r-card);padding:18px;display:grid;gap:10px;place-items:center;text-align:center;font-size:14px;color:var(--foam-70)}
+.dont .w{font-size:36px}
+.dont figcaption::before{content:"✕ ";color:var(--error)}
+.anatomy{display:grid;grid-template-columns:auto 1fr;gap:var(--s-group);align-items:center}
+@media (max-width:700px){.anatomy,.versions,.dont{grid-template-columns:1fr}}
+
+/* 2 · צבעים */
+.swatches{display:grid;grid-template-columns:6fr 3fr 1fr;gap:var(--s-item);min-height:300px}
+@media (max-width:700px){.swatches{grid-template-columns:1fr;min-height:0}}
+.sw{all:unset;cursor:pointer;border-radius:var(--r-card);padding:20px;display:flex;flex-direction:column;justify-content:space-between;min-height:160px;border:1px solid var(--foam-12);transition:transform var(--d-base) var(--ease-settle)}
+.sw:hover{transform:translateY(-4px)}
+.sw:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
+.sw b{font-family:var(--f-shout);font-size:44px;line-height:.9;font-weight:700}
+.sw small{font-size:14px;opacity:.8}
+.ext{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:var(--s-item);margin-block-start:var(--s-item)}
+.ext .sw{min-height:96px;padding:14px}
+.ext .sw b{font-size:24px}
+.contrast{width:100%;border-collapse:collapse;font-size:15px;margin-block-start:var(--s-group)}
+.contrast th,.contrast td{padding:10px 12px;border-bottom:1px solid var(--foam-12);text-align:start}
+.contrast td.s{border-radius:var(--r-tag);font-weight:700}
+.ok{color:#9be29b}.no{color:var(--error)}
+.toast{position:fixed;bottom:24px;left:50%;transform:translate(-50%,calc(100% + 40px));background:var(--signal);color:var(--chamber);font-weight:700;padding:10px 18px;border-radius:var(--r-btn);transition:transform var(--d-base) var(--ease-settle);z-index:99}
+.toast.on{transform:translate(-50%,0)}
+
+/* 3 · פונטים */
+.font-card{display:grid;gap:var(--s-item)}
+.font-card .big{font-size:clamp(64px,7vw,110px);line-height:.9}
+.scale-row{display:grid;grid-template-columns:110px 1fr auto;gap:var(--s-group);align-items:baseline;padding-block:18px;border-bottom:1px solid var(--foam-12)}
+.scale-row:last-child{border:0}
+@media (max-width:700px){.scale-row{grid-template-columns:1fr}}
+.alpha{font-size:28px;line-height:1.3;color:var(--foam-70);word-break:break-all}
+
+/* 4 · אייקונים */
+.icons{display:grid;grid-template-columns:repeat(6,1fr);gap:var(--s-item)}
+@media (max-width:900px){.icons{grid-template-columns:repeat(3,1fr)}}
+.icon{border:1px solid var(--foam-12);border-radius:var(--r-card);padding:20px 12px;display:grid;justify-items:center;gap:10px;font-size:14px;color:var(--foam-70);transition:border-color var(--d-fast),color var(--d-fast)}
+.icon svg{width:40px;height:40px;stroke:var(--foam);fill:none;stroke-width:1.5;stroke-linecap:square;stroke-linejoin:miter;transition:stroke var(--d-fast)}
+.icon:hover{border-color:var(--signal);color:var(--foam)}
+.icon:hover svg{stroke:var(--signal)}
+
+/* 5 · תמונות */
+.shots{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:auto auto;gap:var(--s-item)}
+.shots .ph:first-child{grid-row:span 2}
+@media (max-width:800px){.shots{grid-template-columns:1fr}.shots .ph:first-child{grid-row:auto}}
+.ph{position:relative;border-radius:var(--r-card);overflow:hidden;min-height:240px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;gap:8px;background:var(--foam-pattern) 0 0/24px;border:1px dashed var(--signal-20);isolation:isolate}
+.ph::before{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--chamber) 30%,rgb(14 26 43/.55));z-index:-1}
+.ph .tag{position:absolute;top:16px;inset-inline-start:16px;font-size:11px;background:var(--signal);color:var(--chamber);font-weight:700;padding:3px 8px;border-radius:var(--r-tag)}
+.ph h3{font-family:var(--f-shout);font-size:40px;line-height:.9;font-weight:700}
+.ph p{font-size:14px;color:var(--foam-70);max-width:52ch}
+.ph code{font-family:var(--f-read);font-size:12px;color:var(--foam-40);direction:ltr;text-align:left;display:block;line-height:1.5}
+.rules-list{list-style:none;display:grid;gap:10px;margin-block-start:var(--s-group)}
+.rules-list li{display:grid;grid-template-columns:120px 1fr;gap:16px;padding-block:10px;border-bottom:1px solid var(--foam-12)}
+.rules-list li b{color:var(--signal);font-weight:700}
+@media (max-width:600px){.rules-list li{grid-template-columns:1fr;gap:2px}}
+
+/* 6 · רכיבים */
+.btn{--bg:var(--signal);--fg:var(--chamber);display:inline-flex;align-items:center;gap:14px;font:700 17px/1 var(--f-talk);padding:17px 22px;border:0;border-radius:var(--r-btn);background:var(--bg);color:var(--fg);cursor:pointer;text-decoration:none;position:relative;transition:transform var(--d-base) var(--ease-settle),background var(--d-fast)}
+.btn .arr{display:inline-block;transition:transform var(--d-base) var(--ease-settle)}
+.btn::after{content:"";position:absolute;inset-inline:10px;bottom:-7px;height:1.5px;background:var(--signal);opacity:0;transform:scaleX(.4);transition:opacity var(--d-fast),transform var(--d-base) var(--ease-settle)}
+.btn:hover{transform:translateY(-5px)}
+.btn:hover::after{opacity:1;transform:scaleX(1)}
+.btn:hover .arr{transform:translateX(-4px)}
+.btn:active{transform:translateY(-1px)}
+.btn[disabled]{--bg:var(--foam-12);--fg:var(--foam-40);cursor:not-allowed;transform:none}
+.btn[disabled]::after{display:none}
+.btn.ghost{--bg:transparent;--fg:var(--foam);box-shadow:inset 0 0 0 1.5px var(--foam-40)}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--foam)}
+.btn.is-hover{transform:translateY(-5px)} .btn.is-hover::after{opacity:1;transform:scaleX(1)}
+.btn.is-focus{outline:2px solid var(--signal);outline-offset:3px}
+.btn.is-active{transform:translateY(-1px)}
+.states{display:flex;flex-wrap:wrap;gap:28px 20px;align-items:flex-start}
+.states figure{display:grid;gap:14px;justify-items:start}
+.states figcaption{font-size:var(--t-micro);color:var(--foam-40)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{all:unset;cursor:pointer;font-size:14px;padding:7px 14px;border-radius:var(--r-chip);border:1px solid var(--foam-40);transition:background var(--d-fast),color var(--d-fast),border-color var(--d-fast)}
+.chip:hover{border-color:var(--foam)}
+.chip[aria-pressed=true]{background:var(--foam);color:var(--chamber);border-color:var(--foam)}
+.chip:focus-visible{outline:2px solid var(--signal);outline-offset:2px}
+.stat{border-radius:var(--r-card);border:1px solid var(--foam-12);padding:24px;display:grid;gap:6px;align-content:end;min-height:220px;position:relative;overflow:hidden}
+.stat .n{font-family:var(--f-shout);font-size:clamp(84px,8vw,120px);line-height:.8;font-weight:700}
+.stat .n small{font-family:var(--f-read);font-size:18px;color:var(--signal);margin-inline-start:6px}
+.stat .demo{position:absolute;top:16px;inset-inline-start:16px}
+.stat .bar{height:1.5px;background:var(--foam-12);position:relative;margin-block:6px}
+.stat .bar i{position:absolute;inset-block:0;inset-inline-start:0;width:var(--v);background:var(--signal);transition:width var(--d-slow) var(--ease-settle)}
+.tagx{font-size:11px;font-weight:700;padding:3px 8px;border-radius:var(--r-tag);border:1px solid var(--foam-40);color:var(--foam-70)}
+.field{display:grid;gap:8px;max-width:420px}
+.field label{font-size:14px;font-weight:700}
+.field input{font:inherit;color:var(--foam);background:transparent;border:0;border-bottom:1.5px solid var(--foam-40);border-radius:0;padding:12px 2px;transition:border-color var(--d-fast)}
+.field input::placeholder{color:var(--foam-40)}
+.field input:hover{border-color:var(--foam-70)}
+.field input:focus{outline:none;border-color:var(--signal)}
+.field .hint{font-size:13px;color:var(--foam-40)}
+.field.err input{border-color:var(--error)}
+.field.err .hint{color:var(--error)}
+.field.dis{opacity:.45}
+.form-demo{display:grid;gap:var(--s-group);max-width:520px}
+.loader{display:grid;place-items:center;min-height:260px;border-radius:var(--r-card);background:var(--chamber-deep);position:relative;overflow:hidden}
+.loader .db{font-family:var(--f-shout);font-weight:700;font-size:120px;line-height:.8}
+.loader .db small{font-family:var(--f-read);font-size:20px;color:var(--signal);margin-inline-start:6px}
+.loader .line{position:absolute;bottom:36px;inset-inline:15%;height:1.5px;background:var(--foam-12)}
+.loader .line i{position:absolute;inset-block:0;inset-inline-start:0;background:var(--signal);width:0}
+
+/* 7 · חוקים */
+table.t{width:100%;border-collapse:collapse;font-size:15px}
+table.t th,table.t td{padding:12px;border-bottom:1px solid var(--foam-12);text-align:start;vertical-align:baseline}
+table.t th{font-size:var(--t-micro);color:var(--foam-40);font-weight:400}
+.radii{display:flex;flex-wrap:wrap;gap:var(--s-item)}
+.radii div{width:120px;height:90px;border:1.5px solid var(--foam-40);display:grid;place-items:center;font-size:13px;text-align:center}
+.space-demo{display:grid;gap:10px}
+.space-demo div{display:flex;align-items:center;gap:16px;font-size:14px}
+.space-demo i{display:block;height:14px;background:var(--signal);border-radius:1px}
+.motion-demo{display:grid;gap:14px}
+.motion-demo .track{height:44px;border-radius:var(--r-btn);background:var(--foam-12);position:relative;overflow:hidden}
+.motion-demo .dot{position:absolute;top:8px;inset-inline-start:8px;width:28px;height:28px;background:var(--signal);border-radius:var(--r-tag)}
+.motion-demo.go .dot{inset-inline-start:calc(100% - 36px)}
+pre.code{direction:ltr;text-align:left;background:var(--chamber-deep);border:1px solid var(--foam-12);border-radius:var(--r-card);padding:24px;font:13px/1.65 var(--f-read);overflow:auto;max-height:520px;color:var(--foam-70)}
+.code-wrap{position:relative}
+.code-wrap .btn{position:absolute;top:14px;right:14px;padding:10px 14px;font-size:14px}
+.mob{counter-reset:m;list-style:none;display:grid;gap:10px}
+.mob li{counter-increment:m;display:grid;grid-template-columns:44px 1fr;gap:12px;align-items:baseline}
+.mob li::before{content:counter(m);font-family:var(--f-shout);font-size:40px;line-height:.8;color:var(--signal)}
+
+/* 8 · קול */
+.voice{display:grid;gap:var(--s-item)}
+.vrow{display:grid;grid-template-columns:120px 1fr 1fr;gap:var(--s-item);align-items:stretch}
+.vrow > span{font-size:var(--t-micro);color:var(--foam-40);padding-top:18px}
+.vrow div{border-radius:var(--r-card);padding:18px 20px;font-size:18px}
+.vrow .yes{background:var(--foam);color:var(--chamber)}
+.vrow .nope{border:1px solid var(--foam-12);color:var(--foam-40);text-decoration:line-through;text-decoration-color:var(--error)}
+.vrow .yes::before{content:"כך כן";display:block;font-size:12px;font-weight:700;margin-block-end:4px;opacity:.6;text-decoration:none}
+.vrow .nope::before{content:"כך לא";display:inline-block;width:100%;font-size:12px;font-weight:700;margin-block-end:4px;text-decoration:none;color:var(--error)}
+@media (max-width:760px){.vrow{grid-template-columns:1fr}.vrow > span{padding:0}}
+
+/* 9 · סדרה */
+.switch{display:flex;gap:8px;flex-wrap:wrap;margin-block-end:var(--s-group)}
+.series{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-item)}
+@media (max-width:900px){.series{grid-template-columns:1fr;max-width:460px}}
+.post{aspect-ratio:1;border-radius:var(--r-card);padding:24px;display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden;isolation:isolate}
+.post .wm{font-size:22px}
+.post .big{font-family:var(--f-shout);font-weight:700;font-size:clamp(88px,9vw,140px);line-height:.78}
+.post .big small{font-family:var(--f-read);font-size:.17em;margin-inline-start:6px}
+.post p{font-size:15px;line-height:1.4;max-width:24ch}
+.post .meta{display:flex;justify-content:space-between;font-size:11px}
+.p1{background:var(--chamber);border:1px solid var(--foam-12)}
+.p1::before{content:"";position:absolute;inset:0 0 45% 0;background:var(--foam-pattern) 0 0/20px;z-index:-1;-webkit-mask:linear-gradient(#000,transparent);mask:linear-gradient(#000,transparent)}
+.p1 .big small{color:var(--signal)}
+.p2{background:var(--signal);color:var(--chamber)}
+.p3{background:var(--foam);color:var(--chamber)}
+.p3 .big small{color:var(--chamber)}
+.p3 .rule{height:1.5px;background:var(--chamber)}
+.ad{margin-block-start:var(--s-item);border-radius:var(--r-card);background:var(--chamber);border:1px solid var(--foam-12);display:grid;grid-template-columns:1.2fr 1fr;min-height:260px;overflow:hidden}
+.ad .l{padding:28px;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+.ad h4{font-family:var(--f-shout);font-weight:700;font-size:clamp(48px,5vw,76px);line-height:.85}
+.ad .r{background:var(--foam-pattern) 0 0/24px;position:relative;display:grid;place-items:center}
+.ad .r span{font-size:12px;background:var(--chamber);padding:6px 10px;border-radius:var(--r-tag);color:var(--foam-70);border:1px dashed var(--signal-20)}
+@media (max-width:760px){.ad{grid-template-columns:1fr}.ad .r{min-height:160px}}
+.objects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-item);margin-block-start:var(--s-item)}
+@media (max-width:900px){.objects{grid-template-columns:1fr;max-width:460px}}
+.obj{border-radius:var(--r-card);background:var(--chamber-deep);border:1px solid var(--foam-12);padding:28px;display:grid;place-items:center;gap:14px;min-height:280px}
+.obj .cap{font-size:13px;color:var(--foam-40)}
+.card{width:252px;height:144px;border-radius:6px;padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 30px -12px #000a}
+.card.front{background:var(--chamber);border:1px solid var(--foam-12)}
+.card.back{background:var(--foam);color:var(--chamber)}
+.deck{width:252px;aspect-ratio:16/9;border-radius:6px;background:var(--signal);color:var(--chamber);padding:16px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 30px -12px #000a}
+.deck b{font-family:var(--f-shout);font-size:46px;line-height:.8}
+.badge{width:200px;height:260px;border-radius:10px;background:var(--foam);color:var(--chamber);padding:18px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 18px 30px -12px #000a;position:relative}
+.badge::before{content:"";position:absolute;top:10px;left:50%;width:36px;height:8px;margin-left:-18px;border-radius:4px;background:var(--chamber-deep)}
+.badge b{font-family:var(--f-shout);font-size:64px;line-height:.8}
+
+footer{border-top:1px solid var(--foam-12);padding-block:var(--s-group);font-size:14px;color:var(--foam-40)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">דלגו לתוכן</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="mark" viewBox="0 0 40 40">
+    <rect x="3" y="3" width="8" height="34" fill="currentColor"/>
+    <rect x="29" y="3" width="8" height="34" fill="currentColor"/>
+    <rect x="14" y="14" width="12" height="7" fill="currentColor"/>
+    <rect x="14" y="24" width="12" height="1.6" fill="var(--signal)"/>
+  </symbol>
+</svg>
+
+<nav class="nav" aria-label="שכבות">
+  <div class="wrap">
+    <span class="wordmark" style="font-size:28px" aria-label="HUSH"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH</span>
+    <ol>
+      <li><a href="#l1"><b>01</b>סמל</a></li><li><a href="#l2"><b>02</b>צבעים</a></li><li><a href="#l3"><b>03</b>פונטים</a></li>
+      <li><a href="#l4"><b>04</b>אייקונים</a></li><li><a href="#l5"><b>05</b>תמונות</a></li><li><a href="#l6"><b>06</b>רכיבים</a></li>
+      <li><a href="#l7"><b>07</b>חוקים</a></li><li><a href="#l8"><b>08</b>קול</a></li><li><a href="#l9"><b>09</b>סדרה</a></li>
+    </ol>
+  </div>
+</nav>
+
+<main id="main">
+<header class="cover">
+  <span class="corner tr mono">HUSH / BRAND SYSTEM v1.0</span>
+  <span class="corner tl mono">0 dB · 2026-12-20</span>
+  <div class="wrap">
+    <span class="tagx" style="display:inline-block;margin-block-end:var(--s-item)">פרויקט הדגמה · נתונים בדיוניים</span>
+    <h1>מערכת<br>עיצוב <em>0 דציבל</em></h1>
+    <div class="row">
+      <p>כל ההחלטות של HUSH בעמוד אחד. העולם הוא חדר אל-הד, החדר השקט ביותר שאפשר לבנות, ובתוכו מכונית מירוץ שמרחפת על שדה מגנטי. כל מסך, פוסט או מוצר חדש נבנה מכאן.</p>
+      <span class="micro">כיוון 2 מתוך 3 · רמת טירוף 2, "חי"</span>
+    </div>
+  </div>
+</header>
+
+<!-- 1 · סמל -->
+<section class="layer" id="l1" aria-labelledby="h1t">
+  <div class="wrap">
+    <div class="layer-head"><span class="num mono">01 / MARK</span><h2 id="h1t">הסמל</h2><p>ה-H מרחפת: המוט האמצעי מנותק משני הצדדים, ומתחתיו קו האוויר.</p></div>
+    <div class="anatomy">
+      <div class="logo-big" style="width:min(520px,100%)">
+        <div class="clear"><span class="mono">clear space = 1 H</span></div>
+        <span class="wordmark" style="font-size:clamp(72px,9vw,120px)"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH<sup>0dB</sup></span>
+      </div>
+      <ul class="rules-list" style="margin:0">
+        <li><b>הסמל</b><span>שני עמודים ומוט שמרחף ביניהם. המרווח בין המוט לעמודים הוא 3 יחידות מתוך 40, כמו 14 מ״מ של אוויר מתחת למכונית.</span></li>
+        <li><b>קו האוויר</b><span>הקו הצהוב מתחת למוט הוא הדבר היחיד בלוגו בצבע המודגש. הוא חוזר בכל האתר כקו מתחת לדברים שמרחפים.</span></li>
+        <li><b>השם</b><span>HUSH ב-Karantina עם ריווח 0.08em. התווית "0dB" היא תוספת לפתיחה ולמדיה, ובשאר המקומות משמיטים אותה.</span></li>
+        <li><b>מרווח נשימה</b><span>לפחות רוחב של H אחת מכל צד. מתחת ל-24 פיקסלים מציגים רק את הסמל.</span></li>
+      </ul>
+    </div>
+    <span class="label" style="margin-block-start:var(--s-group)">גרסאות צבע</span>
+    <div class="versions">
+      <div style="background:var(--chamber);border:1px solid var(--foam-12)"><span class="wordmark"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH</span></div>
+      <div style="background:var(--foam);color:var(--chamber)"><span class="wordmark"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH</span></div>
+      <div style="background:var(--signal);color:var(--chamber);--signal:var(--chamber)"><span class="wordmark"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH</span></div>
+    </div>
+    <span class="label" style="margin-block-start:var(--s-group)">3 דברים שלא עושים</span>
+    <div class="dont">
+      <figure><span class="wordmark w" style="transform:scaleX(1.6)">HUSH</span><figcaption>לא מותחים</figcaption></figure>
+      <figure><span class="wordmark w" style="color:#5aa0ff"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH</span><figcaption>לא מחליפים צבע</figcaption></figure>
+      <figure><span class="wordmark w"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="3" width="8" height="34" fill="currentColor"/><rect x="29" y="3" width="8" height="34" fill="currentColor"/><rect x="11" y="14" width="18" height="7" fill="currentColor"/></svg>HUSH</span><figcaption>לא מחברים את המוט לעמודים</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · צבעים -->
+<section class="layer" id="l2" aria-labelledby="h2t">
+  <div class="wrap">
+    <div class="layer-head"><span class="num mono">02 / COLOR</span><h2 id="h2t">הצבעים</h2><p>כל צבע כאן הוא משהו שיש בחדר אל-הד. לחיצה מעתיקה את הקוד.</p></div>
+    <div class="swatches">
+      <button class="sw" data-hex="#0E1A2B" style="background:var(--chamber)"><small class="mono">60% · רקע</small><span><b>חדר</b><br><small class="mono">#0E1A2B</small></span></button>
+      <button class="sw" data-hex="#EBE7DC" style="background:var(--foam);color:var(--chamber)"><small class="mono">30% · טקסט</small><span><b>קצף</b><br><small class="mono">#EBE7DC</small></span></button>
+      <button class="sw" data-hex="#F2C230" style="background:var(--signal);color:var(--chamber)"><small class="mono">10%</small><span><b>אות</b><br><small class="mono">#F2C230</small></span></button>
+    </div>
+    <div class="ext">
+      <button class="sw" data-hex="#0A1320" style="background:var(--chamber-deep)"><small>צל הקוץ · משטחים</small><b>#0A1320</b></button>
+      <button class="sw" data-hex="#14243A" style="background:var(--chamber-lit)"><small>אור על הקוץ · דפוס</small><b>#14243A</b></button>
+      <button class="sw" data-hex="rgb(235 231 220/.7)" style="background:var(--chamber);color:var(--foam-70)"><small>קצף 70 · טקסט משני</small><b>70%</b></button>
+      <button class="sw" data-hex="rgb(235 231 220/.12)" style="background:var(--foam-12)"><small>קצף 12 · קווים</small><b>12%</b></button>
+      <button class="sw" data-hex="#FF7A66" style="background:var(--error);color:var(--chamber)"><small>שגיאה בלבד</small><b>#FF7A66</b></button>
+    </div>
+    <ul class="rules-list">
+      <li><b>אות</b><span>הצהוב רק לכפתור הראשי, לקו האוויר, ליחידות מדידה ולמילה אחת בכותרת. אף פעם לא כרקע של אזור שלם באתר.</span></li>
+      <li><b>הרחבה</b><span>מוסיפים גוונים רק בשקיפות של שלושת הצבעים. השגיאה היא החריג היחיד.</span></li>
+      <li><b>בהיר</b><span>אזור בהיר אחד מותר באתר, ברקע "קצף", לרגע שבו נכנסים אל המכונית.</span></li>
+    </ul>
+    <table class="contrast" id="contrast" aria-label="מה קריא על מה">
+      <thead><tr><th>טקסט ↓ / רקע ←</th><th>חדר</th><th>קצף</th><th>אות</th><th>צל הקוץ</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p class="micro" style="margin-block-start:8px">✓ עובר AA לטקסט רגיל (4.5:1). ◐ רק לכותרות גדולות (3:1). ✕ לא משתמשים.</p>
+  </div>
+</section>
+
+<!-- 3 · פונטים -->
+<section class="layer" id="l3" aria-labelledby="h3t">
+  <div class="wrap">
+    <div class="layer-head"><span class="num mono">03 / TYPE</span><h2 id="h3t">הפונטים</h2><p>אחד צועק, אחד מדבר, ואחד קורא את המכשיר.</p></div>
+    <div class="g3">
+      <div class="panel font-card"><span class="label">צועק · כותרות עד 4 מילים</span><span class="big" style="font-family:var(--f-shout);font-weight:700">אי אפשר לשמוע אותה</span><b>Karantina 700</b><span class="micro">דחוס וגבוה. רק בכותרות ובמספרים ענקיים. אף פעם לא בכפתור או בפסקה.</span></div>
+      <div class="panel font-card"><span class="label">מדבר · טקסט, כפתורים ושדות</span><span style="font-size:24px;line-height:1.5">המכונית מרחפת 14 מ״מ מעל המסלול על שדה מגנטי שנוצר מתחתיה, ולכן אין חיכוך עם הכביש ואין רעש של צמיגים.</span><b>Assistant 400 · 700</b><span class="micro">שני משקלים בלבד. גובה שורה 1.6.</span></div>
+      <div class="panel font-card"><span class="label">קורא · רק מספרים ויחידות</span><span class="mono" style="font-size:44px;line-height:1.1;color:var(--signal)">0 dB<br>14 mm<br>300 km/h</span><b>IBM Plex Mono 500</b><span class="micro">כמו מסך של מכשיר מדידה. לטינית בלבד, ורק ליד מספר.</span></div>
+    </div>
+    <div class="panel" style="margin-block-start:var(--s-item)">
+      <span class="label">5 הגדלים · אין גודל שישי</span>
+      <div class="scale-row"><span class="micro">ענק · t-giant</span><span style="font-family:var(--f-shout);font-weight:700;font-size:var(--t-giant);line-height:.8">0 דציבל</span><span class="mono micro">200 / 96</span></div>
+      <div class="scale-row"><span class="micro">כותרת · t-head</span><span style="font-family:var(--f-shout);font-weight:700;font-size:var(--t-head);line-height:.85">איך היא מרחפת</span><span class="mono micro">88 / 52</span></div>
+      <div class="scale-row"><span class="micro">משנה · t-sub</span><span style="font-size:var(--t-sub);line-height:1.25">שלושה מגנטים, מחשב אחד, ואפס מגע בכביש</span><span class="mono micro">34 / 24</span></div>
+      <div class="scale-row"><span class="micro">טקסט · t-body</span><span>הסבב הראשון ממן את אב-הטיפוס השני ואת שנת הבדיקות במסלול סגור.</span><span class="mono micro">19 / 17</span></div>
+      <div class="scale-row"><span class="micro">פצפון · t-micro</span><span style="font-size:var(--t-micro);color:var(--foam-70)">כל הנתונים בעמוד הם בדיוניים, לצורך הדגמה</span><span class="mono micro">13 / 13</span></div>
+    </div>
+    <div class="g2" style="margin-block-start:var(--s-item)">
+      <div class="panel"><span class="label">Karantina</span><p class="alpha" style="font-family:var(--f-shout);font-weight:700;font-size:40px;color:var(--foam)">אבגדהוזחטיכךלמםנןסעפףצץקרשת<br>0123456789 ״ ׳ ₪ %</p></div>
+      <div class="panel"><span class="label">Assistant</span><p class="alpha" style="font-family:var(--f-talk)">אבגדהוזחטיכךלמםנןסעפףצץקרשת<br>0123456789 ״ ׳ ₪ %</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 · אייקונים -->
+<section class="layer" id="l4" aria-labelledby="h4t">
+  <div class="wrap">
+    <div class="layer-head"><span class="num mono">04 / ICONS</span><h2 id="h4t">האייקונים</h2><p>קו 1.5, פינות חדות, בלי מילוי. כמו שרטוט הנדסי.</p></div>
+    <div class="icons">
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M5 3h4v9a3 3 0 0 0 6 0V3h4v9a7 7 0 0 1-14 0z M5 7h4 M15 7h4"/></svg>מגנט</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-4v14l-5-4H3z M16 9l5 6 M21 9l-5 6"/></svg>שקט</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M2 13l3-5h9l5 5h3v3H2z M3 20h4 M10 20h4 M17 20h4"/></svg>ריחוף</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 17a8 8 0 1 1 16 0 M12 17l4-5 M4 17h2 M18 17h2"/></svg>מהירות</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M6 3h9l3 3v15H6z M15 3v3h3 M9 10h6 M9 14h4"/></svg>פטנט</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 8h16v8H3z M19 11h2v2h-2 M6 11h7v2H6z"/></svg>סוללה</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 17V4 M7 9l5-5 5 5 M4 21h16"/></svg>המראה</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 20c0-6 16-4 16-10S12 4 8 4 M3 4h5"/></svg>מסלול</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 12h3l2-5 3 10 3-10 2 5h5"/></svg>אות</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z M9 12l2 2 4-4"/></svg>בטיחות</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M8 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M2 20c0-3 3-5 6-5s6 2 6 5 M16 11a2.5 2.5 0 1 0 0-5 M18 15c2 .5 4 2 4 5"/></svg>צוות</div>
+      <div class="icon"><svg viewBox="0 0 24 24"><path d="M4 6h16v14H4z M4 10h16 M8 3v4 M16 3v4"/></svg>פגישה</div>
+    </div>
+    <ul class="rules-list">
+      <li><b>גודל</b><span>24 פיקסלים ליד טקסט, 40 כשהאייקון עומד לבד. לא עוטפים אייקון בריבוע צבעוני.</span></li>
+      <li><b>צבע</b><span>קצף. הופך לצהוב רק בריחוף, או כשהוא מסמן את המצב הפעיל.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 5 · תמונות -->
+<section class="layer" id="l5" aria-labelledby="h5t">
+  <div class="wrap">
+    <div class="layer-head"><span class="num mono">05 / IMAGERY</span><h2 id="h5t">התמונות</h2><p>אור אחד מלמעלה, אור צהוב דק מלמטה, והכל בתוך חדר שבולע קול.</p></div>
+    <div class="shots">
+      <div class="ph"><span class="tag">ממתין ל-Magnific</span><h3>ההירו: המכונית בחדר</h3><p>המכונית מרחפת באמצע חדר אל-הד אמיתי. קוצי הקצף מכסים את הקירות, את התקרה ואת הרצפה. מתחת למכונית קו אור צהוב דק, ושום דבר לא נוגע ברצפה.</p><code>low-slung matte graphite race car hovering 14mm above a mesh floor inside an anechoic chamber, blue-grey acoustic foam wedges on every surface, single soft overhead light, thin warm yellow light line beneath the car, cinematic 3/4 side view, deep navy shadows, no text</code></div>
+      <div class="ph"><span class="tag">ממתין ל-Magnific</span><h3>תקריב: הגחון</h3><p>הצד התחתון של המכונית, ומגנטי הריחוף בתקריב ענק. זה ישמש לאזור "איך זה עובד", עם הערות.</p><code>extreme close-up of race car underbody, magnetic levitation coils, same overhead light and yellow under-glow, navy foam background, no text</code></div>
+      <div class="ph"><span class="tag">ממתין ל-Magnific</span><h3>הרגע: המראה</h3><p>מסלול בלילה. המכונית כבר באוויר, והצל שלה נשאר מאחור על האספלט.</p><code>same car lifting off a dark race track at night, shadow left behind on asphalt, same light language, no light trails, no text</code></div>
+    </div>
+    <ul class="rules-list">
+      <li><b>אור</b><span>מקור אחד רך מלמעלה, ופס צהוב דק מתחת לכל מה שמרחף. אין פסי אור של מהירות ואין ניאון.</span></li>
+      <li><b>חומר</b><span>מכונית בגרפיט מט, קצף אקוסטי, רשת מתכת. צבעים רק מהפלטה.</span></li>
+      <li><b>זווית</b><span>מגובה העין או נמוך ממנה, כדי שהמרווח מתחת למכונית תמיד ייראה.</span></li>
+      <li><b>חיתוך</b><span>המכונית אף פעם לא נחתכת בקצה של אזור. היא נעלמת רק מאחורי קוץ קצף או מאחורי קו שבו הרקע מתחלף.</span></li>
+      <li><b>אנשים</b><span>הצוות בדיוני. מסמנים אותו "הדגמה", ולא מייצרים תמונות שנראות כמו אנשים אמיתיים מוכרים.</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6 · רכיבים -->
+<section class="layer" id="l6" aria-labelledby="h6t">
+  <div class="wrap">
+    <div class="layer-head"><span class="num mono">06 / COMPONENTS</span><h2 id="h6t">הרכיבים</h2><p>הכל עובד. אפשר לרחף, ללחוץ ולהקליד.</p></div>
+
+    <div class="panel">
+      <span class="label">כפתורים · בריחוף הכפתור מתרומם, ומתחתיו מופיע קו האוויר</span>
+      <div class="states">
+        <figure><button class="btn" type="button">לבקש את המצגת <span class="arr" aria-hidden="true">←</span></button><figcaption>רגיל</figcaption></figure>
+        <figure><button class="btn is-hover" type="button" tabindex="-1">לבקש את המצגת <span class="arr" aria-hidden="true">←</span></button><figcaption>ריחוף</figcaption></figure>
+        <figure><button class="btn is-active" type="button" tabindex="-1">לבקש את המצגת <span class="arr" aria-hidden="true">←</span></button><figcaption>לחיצה</figcaption></figure>
+        <figure><button class="btn is-focus" type="button" tabindex="-1">לבקש את המצגת <span class="arr" aria-hidden="true">←</span></button><figcaption>פוקוס מקלדת</figcaption></figure>
+        <figure><button class="btn" type="button" disabled>לבקש את המצגת <span class="arr" aria-hidden="true">←</span></button><figcaption>לא זמין</figcaption></figure>
+        <figure><button class="btn ghost" type="button">לקבוע פגישה</button><figcaption>משני</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="g2" style="margin-block-start:var(--s-item)">
+      <div class="panel">
+        <span class="label">צ'יפים · סינון (הגלולה היחידה באתר)</span>
+        <div class="chips" role="group" aria-label="סינון">
+          <button class="chip" aria-pressed="true">הכל</button><button class="chip" aria-pressed="false">טכנולוגיה</button><button class="chip" aria-pressed="false">פטנטים</button><button class="chip" aria-pressed="false">מפת דרכים</button><button class="chip" aria-pressed="false">צוות</button>
+        </div>
+        <span class="label" style="margin-block-start:var(--s-group)">תגיות</span>
+        <div class="chips"><span class="tagx">פטנט ממתין</span><span class="tagx">אב-טיפוס 2</span><span class="tagx">הדגמה</span></div>
+      </div>
+      <div class="loader" id="loader" role="img" aria-label="לואודר: מד דציבלים יורד לאפס">
+        <span class="db"><span id="dbn">96</span><small class="mono">dB</small></span>
+        <div class="line"><i id="dbl"></i></div>
+        <button class="btn ghost" type="button" id="replay" style="position:absolute;top:14px;inset-inline-start:14px;padding:8px 12px;font-size:13px">שוב</button>
+        <span class="micro" style="position:absolute;bottom:10px">הלואודר: הרעש של העולם יורד לאפס, ואז האתר נפתח</span>
+      </div>
+    </div>
+
+    <div class="g3" style="margin-block-start:var(--s-item)">
+      <div class="stat"><span class="tagx demo">נתון בדיוני</span><span class="n">0<small>dB</small></span><div class="bar" style="--v:2%"><i></i></div><span>רעש בריחוף, נמדד מטווח 1 מ׳</span></div>
+      <div class="stat"><span class="tagx demo">נתון בדיוני</span><span class="n">14<small>mm</small></span><div class="bar" style="--v:30%"><i></i></div><span>מרווח קבוע מהמסלול, בכל מהירות</span></div>
+      <div class="stat"><span class="tagx demo">נתון בדיוני</span><span class="n">300<small>km/h</small></span><div class="bar" style="--v:88%"><i></i></div><span>מהירות שיא במסלול סגור</span></div>
+    </div>
+
+    <div class="panel" style="margin-block-start:var(--s-item)">
+      <span class="label">שדות · קו תחתון בלבד, התווית תמיד גלויה</span>
+      <div class="g2" style="gap:var(--s-group)">
+        <form class="form-demo" novalidate onsubmit="event.preventDefault()">
+          <div class="field"><label for="f1">שם מלא</label><input id="f1" placeholder="דנה לוי" autocomplete="name"><span class="hint">רגיל</span></div>
+          <div class="field err"><label for="f2">אימייל של הקרן</label><input id="f2" value="dana@fund" aria-invalid="true" aria-describedby="f2h"><span class="hint" id="f2h">חסר משהו אחרי ה-@. למשל: dana@fund.vc</span></div>
+          <div class="field dis"><label for="f3">גודל הסבב</label><input id="f3" value="נקבע בפגישה" disabled><span class="hint">לא זמין</span></div>
+          <button class="btn" type="submit">לשלוח לי את המצגת <span class="arr" aria-hidden="true">←</span></button>
+        </form>
+        <ul class="rules-list" style="margin:0;align-self:start">
+          <li><b>בהקלדה</b><span>הקו הופך לצהוב. אין מסגרת ואין זוהר.</span></li>
+          <li><b>שגיאה</b><span>הקו והטקסט מתחתיו באדום, ומשפט שאומר מה לתקן ונותן דוגמה.</span></li>
+          <li><b>בחירה</b><span>בלי רשימה נפתחת של הדפדפן. משתמשים בצ'יפים.</span></li>
+          <li><b>מינימום</b><span>שלושה שדות. השאר נשאלים בפגישה.</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · חוקים -->
+<section class="layer" id="l7" aria-labelledby="h7t">
+  <div class="wrap">
+    <div class="layer-head"><span class="num mono">07 / RULES</span><h2 id="h7t">החוקים</h2><p>אין "בערך". כל מספר כאן הוא טוקן.</p></div>
+    <div class="panel" style="overflow-x:auto">
+      <span class="label">סולם הטקסט</span>
+      <table class="t">
+        <thead><tr><th>שם</th><th>מחשב</th><th>טלפון</th><th>פונט ומשקל</th><th>גובה שורה</th><th>ריווח אותיות</th></tr></thead>
+        <tbody>
+          <tr><td>ענק</td><td class="mono">200</td><td class="mono">96</td><td>Karantina 700</td><td class="mono">0.8</td><td class="mono">0</td></tr>
+          <tr><td>כותרת</td><td class="mono">88</td><td class="mono">52</td><td>Karantina 700</td><td class="mono">0.85</td><td class="mono">0</td></tr>
+          <tr><td>משנה</td><td class="mono">34</td><td class="mono">24</td><td>Assistant 400</td><td class="mono">1.25</td><td class="mono">0</td></tr>
+          <tr><td>טקסט</td><td class="mono">19</td><td class="mono">17</td><td>Assistant 400 / 700</td><td class="mono">1.6</td><td class="mono">0</td></tr>
+          <tr><td>פצפון</td><td class="mono">13</td><td class="mono">13</td><td>Assistant 400 · Plex Mono 500</td><td class="mono">1.5</td><td class="mono">0.02em</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="g2" style="margin-block-start:var(--s-item)">
+      <div class="panel">
+        <span class="label">פינות לפי תפקיד</span>
+        <div class="radii">
+          <div style="border-radius:var(--r-tag)">2<br>תגית</div>
+          <div style="border-radius:var(--r-btn)">4<br>כפתור, כמו מכשיר</div>
+          <div style="border-radius:var(--r-card)">16<br>כרטיס</div>
+          <div style="border-radius:var(--r-frame)">28<br>מסגרת</div>
+          <div style="border-radius:var(--r-chip)">גלולה<br>רק צ'יפ</div>
+        </div>
+        <p class="micro" style="margin-block-start:var(--s-item)">סטייה בכוונה: הכפתור הראשי כמעט ישר ולא גלולה, כי בעולם של מכשירי מדידה אין כפתורים עגולים.</p>
+      </div>
+      <div class="panel">
+        <span class="label">4 רווחים</span>
+        <div class="space-demo">
+          <div><i style="width:168px"></i>בין אזורים · s-out · <span class="mono">168 / 96</span></div>
+          <div><i style="width:56px"></i>שוליים · s-in · <span class="mono">56 / 22</span></div>
+          <div><i style="width:44px"></i>בין קבוצות · s-group · <span class="mono">44 / 28</span></div>
+          <div><i style="width:12px"></i>בתוך קבוצה · s-item · <span class="mono">12</span></div>
+        </div>
+        <span class="label" style="margin-block-start:var(--s-group)">קווים וצללים</span>
+        <p class="micro">קו של 1px בקצף 12% מפריד בין אזורים. צל רק מתחת לחפץ שמרחף, כמו כרטיס ביקור או מכונית. על כרטיסים במסך אין צל.</p>
+      </div>
+    </div>
+    <div class="g2" style="margin-block-start:var(--s-item)">
+      <div class="panel">
+        <span class="label">תנועה · 2 עקומות, 3 משכים</span>
+        <div class="motion-demo" id="motion">
+          <div><span class="micro">נחיתה · ease-settle · <span class="mono">0.5s</span> · כניסות וריחוף</span><div class="track"><span class="dot" style="transition:inset-inline-start var(--d-base) var(--ease-settle)"></span></div></div>
+          <div><span class="micro">מעבר · ease-shift · <span class="mono">0.9s</span> · בין מצבים וסצנות</span><div class="track"><span class="dot" style="transition:inset-inline-start var(--d-slow) var(--ease-shift)"></span></div></div>
+          <button class="btn ghost" type="button" id="playm" style="justify-self:start;padding:10px 16px;font-size:14px">להפעיל</button>
+        </div>
+        <p class="micro" style="margin-block-start:var(--s-item)">כניסה אחת לכל אזור, ואחריה האזור שקט. מי שביקש פחות תנועה לא מקבל תנועה בכלל: הכל מופיע במקום.</p>
+      </div>
+      <div class="panel">
+        <span class="label">5 כללים לטלפון</span>
+        <ol class="mob">
+          <li>ההירו בגובה מסך אחד בדיוק (100svh), והכפתור הראשי בתוכו.</li>
+          <li>הכותרת הענקית עד 96 פיקסלים, ושבירת שורה רק אחרי מספר.</li>
+          <li>דפוס הקצף בגודל 16 ולא 24, כדי שלא ירעיש.</li>
+          <li>הכפתור הראשי ברוחב מלא, ולפחות 52 פיקסלים בגובה.</li>
+          <li>אין ריחוף בטלפון: קו האוויר מופיע ברגע הלחיצה.</li>
+        </ol>
+      </div>
+    </div>
+    <div class="code-wrap" style="margin-block-start:var(--s-item)">
+      <span class="label">הכל בקוד אחד · נכנס כמו שהוא ל-globals.css</span>
+      <button class="btn" type="button" id="copycode">להעתיק</button>
+      <pre class="code" id="tokens"></pre>
+    </div>
+  </div>
+</section>
+
+<!-- 8 · קול -->
+<section class="layer" id="l8" aria-labelledby="h8t">
+  <div class="wrap">
+    <div class="layer-head"><span class="num mono">08 / VOICE</span><h2 id="h8t">הקול</h2><p>מדברים בשקט ובמספרים. מי שבטוח לא צועק.</p></div>
+    <div class="voice">
+      <div class="vrow"><span>כותרת</span><div class="yes">0 דציבל ב-300 קמ״ש</div><div class="nope">הדור הבא של התחבורה כבר כאן</div></div>
+      <div class="vrow"><span>הסבר</span><div class="yes">שלושה מערכי מגנטים מתחת לגחון מחזיקים 1,400 ק״ג במרווח קבוע של 14 מ״מ.</div><div class="nope">טכנולוגיה פורצת דרך ופתרון מתקדם שמשנה את כללי המשחק.</div></div>
+      <div class="vrow"><span>כפתור</span><div class="yes">לבקש את המצגת</div><div class="nope">לחצו כאן עכשיו!</div></div>
+      <div class="vrow"><span>שגיאה</span><div class="yes">חסר משהו אחרי ה-@. למשל: dana@fund.vc</div><div class="nope">שגיאה! הקלט אינו תקין.</div></div>
+      <div class="vrow"><span>נגמר</span><div class="yes">המצגת בדרך למייל. נחזור אלייך תוך יומיים.</div><div class="nope">תודה רבה!!! פנייתך התקבלה בהצלחה 🚀</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 · סדרה -->
+<section class="layer" id="l9" aria-labelledby="h9t">
+  <div class="wrap">
+    <div class="layer-head"><span class="num mono">09 / SERIES</span><h2 id="h9t">הסדרה</h2><p>מחליפים מדד, והכל מתחלף. החוקים מחזיקים.</p></div>
+    <div class="switch chips" role="group" aria-label="המדד">
+      <button class="chip" aria-pressed="true" data-m="0">0 דציבל</button>
+      <button class="chip" aria-pressed="false" data-m="1">14 מ״מ</button>
+      <button class="chip" aria-pressed="false" data-m="2">300 קמ״ש</button>
+    </div>
+    <span class="label">3 פוסטים ללינקדאין</span>
+    <div class="series">
+      <article class="post p1"><div class="meta"><span class="wordmark wm"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH</span><span class="mono micro">01/03</span></div><div><div class="big" data-k="n"></div><p data-k="l"></p></div></article>
+      <article class="post p2"><div class="meta"><span class="wordmark wm" style="--signal:var(--chamber)"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH</span><span class="mono">02/03</span></div><div><p data-k="q" style="font-family:var(--f-shout);font-weight:700;font-size:clamp(44px,4.4vw,64px);line-height:.9;max-width:none"></p></div></article>
+      <article class="post p3"><div class="meta"><span class="wordmark wm"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH</span><span class="mono">03/03</span></div><div style="display:grid;gap:12px"><div class="big" data-k="n" style="font-size:clamp(64px,6vw,96px)"></div><div class="rule"></div><p data-k="d"></p><span class="mono" style="font-size:11px">SEED ROUND · 2027 · DEMO</span></div></article>
+    </div>
+    <span class="label" style="margin-block-start:var(--s-group)">מודעה</span>
+    <div class="ad">
+      <div class="l">
+        <span class="wordmark" style="font-size:26px"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH<sup>0dB</sup></span>
+        <h4 data-k="a"></h4>
+        <span class="btn" style="align-self:flex-start">לבקש את המצגת <span class="arr" aria-hidden="true">←</span></span>
+      </div>
+      <div class="r"><span>תמונת ההירו · ממתין ל-Magnific</span></div>
+    </div>
+    <span class="label" style="margin-block-start:var(--s-group)">חפצים מהעולם · שרטוט שטוח עד שיהיו מוקאפים</span>
+    <div class="objects">
+      <div class="obj">
+        <div style="display:grid;gap:10px">
+          <div class="card front"><span class="wordmark" style="font-size:24px"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH</span><span class="mono" style="font-size:10px;color:var(--foam-70)">INVESTOR RELATIONS · DEMO</span></div>
+          <div class="card back"><span style="font-family:var(--f-shout);font-size:34px;line-height:.8;font-weight:700" data-k="n"></span><span style="height:1.5px;background:var(--chamber);display:block"></span><span style="font-size:11px">שם בדיוני · ממונה על קשרי משקיעים</span></div>
+        </div>
+        <span class="cap">כרטיס ביקור</span>
+      </div>
+      <div class="obj"><div class="deck"><span class="wordmark" style="font-size:20px;--signal:var(--chamber)"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH</span><b data-k="n"></b><span class="mono" style="font-size:9px">INVESTOR DECK · SEED 2027</span></div><span class="cap">כריכת מצגת המשקיעים</span></div>
+      <div class="obj"><div class="badge"><span class="wordmark" style="font-size:22px"><svg viewBox="0 0 40 40" aria-hidden="true"><use href="#mark"/></svg>HUSH</span><div><b data-k="n"></b><div style="height:1.5px;background:var(--chamber);margin-block:10px"></div><span style="font-size:13px">הדגמה פרטית במסלול<br>אורח · משקיע</span></div></div><span class="cap">תג כניסה להדגמה במסלול</span></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>HUSH היא חברה בדיונית. זהו אתר הדגמה, וכל הנתונים, השמות והמספרים בו בדיוניים.</span><span class="mono">BRAND SYSTEM v1.0 · 2026-12-20</span></div></footer>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1600)};
+
+// העתקת צבע
+$$('.sw').forEach(b=>b.addEventListener('click',()=>{navigator.clipboard?.writeText(b.dataset.hex);toast('הועתק: '+b.dataset.hex)}));
+
+// טבלת ניגודיות מחושבת
+(function(){
+  const C={'חדר':'#0e1a2b','קצף':'#ebe7dc','אות':'#f2c230','צל הקוץ':'#0a1320'};
+  const lum=h=>{const v=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*v[0]+.7152*v[1]+.0722*v[2]};
+  const ratio=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+  const tb=$('#contrast tbody');
+  for(const [tn,tc] of Object.entries(C)){
+    let row=`<tr><th>${tn}</th>`;
+    for(const [bn,bc] of Object.entries(C)){
+      if(tn===bn){row+='<td>—</td>';continue}
+      const r=ratio(tc,bc), m=r>=4.5?'<span class="ok">✓</span>':r>=3?'<span class="ok">◐</span>':'<span class="no">✕</span>';
+      row+=`<td><span class="s" style="background:${bc};color:${tc};padding:2px 8px;border-radius:2px;font-weight:700">אב</span> ${m} <span class="mono micro">${r.toFixed(1)}</span></td>`;
+    }
+    tb.insertAdjacentHTML('beforeend',row+'</tr>');
+  }
+})();
+
+// לואודר: 96 דציבל יורדים ל-0
+function runLoader(){
+  const n=$('#dbn'), l=$('#dbl');
+  if(reduce){n.textContent='0';l.style.width='100%';return}
+  const t0=performance.now(), D=2200;
+  (function f(t){const p=Math.min((t-t0)/D,1), e=1-Math.pow(1-p,4);
+    n.textContent=Math.round(96*(1-e)); l.style.width=(e*100)+'%'; if(p<1) requestAnimationFrame(f)})(t0);
+}
+$('#replay').addEventListener('click',runLoader);
+new IntersectionObserver((es,o)=>{if(es[0].isIntersecting){runLoader();o.disconnect()}}).observe($('#loader'));
+
+// הדגמת תנועה
+$('#playm').addEventListener('click',()=>$('#motion').classList.toggle('go'));
+
+// צ'יפים בשכבת הרכיבים
+$$('.chips[role=group]:not(.switch) .chip').forEach(c=>c.addEventListener('click',()=>{c.parentElement.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed','false'));c.setAttribute('aria-pressed','true')}));
+
+// הסדרה: מחליפים מדד והכל מתחלף
+const M=[
+  {n:'0<small class="mono">dB</small>',l:'רעש בריחוף, נמדד מטווח מטר אחד. נתון בדיוני.',q:'שמעתם אותה מגיעה? גם אנחנו לא.',d:'מכונית מירוץ על ריחוף מגנטי. אין מגע בכביש ואין רעש של מנוע או צמיגים.',a:'0 דציבל<br>ב-300 קמ״ש'},
+  {n:'14<small class="mono">mm</small>',l:'המרווח הקבוע בינה לבין המסלול, בכל מהירות. נתון בדיוני.',q:'14 מ״מ של אוויר עושים את כל ההבדל.',d:'שלושה מערכי מגנטים מחזיקים את המכונית באותו גובה גם בפנייה החדה ביותר.',a:'14 מ״מ<br>מעל הכביש'},
+  {n:'300<small class="mono">km/h</small>',l:'מהירות שיא במסלול סגור. נתון בדיוני.',q:'המהירות נשארת, והרעש נעלם.',d:'אב-הטיפוס השני מגיע ל-300 קמ״ש בלי חיכוך עם הכביש.',a:'300 קמ״ש<br>בלי לגעת'}
+];
+function setM(i){
+  const m=M[i];
+  $$('[data-k]').forEach(e=>{e.innerHTML=m[e.dataset.k]});
+  $$('.switch .chip').forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.m==i)));
+}
+$$('.switch .chip').forEach(c=>c.addEventListener('click',()=>setM(+c.dataset.m)));
+setM(0);
+
+// בלוק הטוקנים, מתוך ה-CSS עצמו
+(function(){
+  const rule=[...document.styleSheets[document.styleSheets.length-1].cssRules].find(r=>r.selectorText===':root');
+  const src=document.querySelector('style').textContent.match(/:root\{[\s\S]*?\n\}/)[0];
+  const words=`/* HUSH · חוקים במילים
+   1. צבע: 60 חדר / 30 קצף / 10 אות. מוסיפים גוונים רק בשקיפות.
+   2. אות (צהוב): כפתור ראשי, קו האוויר, יחידות ומילה אחת בכותרת.
+   3. פונטים: Karantina צועק (עד 4 מילים), Assistant מדבר, Plex Mono רק ליד מספר.
+   4. 5 גדלים, 4 רווחים, פינות לפי תפקיד. אין ערך שלא מופיע כאן.
+   5. תנועה: כניסה אחת לאזור. מי שביקש פחות תנועה מקבל אפס.
+   6. כל מספר באתר מסומן "בדיוני". */\n`;
+  $('#tokens').textContent=words+src.replace(/\s*--foam-pattern:[^;]+;/,'\n  --foam-pattern:url(...); /* wedge pattern, 24px */');
+  $('#copycode').addEventListener('click',()=>{navigator.clipboard?.writeText($('#tokens').textContent);toast('הקוד הועתק')});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HUSH · וויירפריים</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,"Segoe UI",Arial,sans-serif;background:#f3f3f1;color:#222;font-size:15px;line-height:1.45;padding:24px}
+h1{font-size:30px;font-weight:800}
+.sub{color:#666;margin-block:4px 18px;max-width:80ch}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-block-end:18px}
+.tabs button{font:inherit;border:1px solid #bbb;background:#fff;padding:7px 16px;border-radius:4px;cursor:pointer}
+.tabs button[aria-selected=true]{background:#222;color:#fff;border-color:#222}
+.tabs button:focus-visible{outline:2px solid #ff7a00;outline-offset:2px}
+.stage{display:flex;gap:28px;align-items:flex-start;flex-wrap:wrap}
+.dev{display:grid;gap:6px}
+.dev>b{font-size:12px;color:#777;font-weight:600}
+.frame{background:#fff;border:1.5px solid #999;border-radius:6px;position:relative;overflow:hidden}
+.desk{width:760px}.phone{width:270px;border-radius:22px;padding-top:6px}
+@media (max-width:1120px){.desk{width:min(760px,calc(100vw - 48px))}}
+.zone{position:relative;border-bottom:1px dashed #ccc;padding:12px 14px 14px}
+.zone:hover{background:#fff7ec}
+.zname{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:#999;margin-bottom:8px}
+.zname b{color:#555}
+.role{display:block;font-size:11px;color:#c45f00;font-style:italic;margin-bottom:8px}
+.h{font-weight:800;font-size:20px;line-height:1.1;color:#333;margin-bottom:6px}
+.zone.L-giant .h{font-size:44px;line-height:.95}
+.phone .zone.L-giant .h{font-size:30px}
+.zone.L-menu .role{display:none}
+.t{font-size:12px;color:#666;margin-bottom:4px}
+.btn{display:inline-block;font-size:12px;border:1.5px solid #444;border-radius:3px;padding:5px 10px;margin:4px 0 4px 6px;font-weight:700}
+.btn.first{background:#444;color:#fff}
+.img{background:#e4e4e1;border:1px solid #ccc;position:relative;min-height:90px;display:grid;place-items:center;padding:8px;text-align:center;font-size:11px;color:#777;margin-block:4px;overflow:hidden}
+.img::before,.img::after{content:"";position:absolute;inset:0;background:linear-gradient(to top right,transparent calc(50% - .5px),#ccc 50%,transparent calc(50% + .5px))}
+.img::after{background:linear-gradient(to top left,transparent calc(50% - .5px),#ccc 50%,transparent calc(50% + .5px))}
+.img span{position:relative;z-index:1;background:#e4e4e1;padding:2px 4px}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:center}
+.phone .split{grid-template-columns:1fr}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px}
+.phone .cards{grid-template-columns:1fr 1fr}
+.card{border:1px solid #ccc;padding:8px;min-height:60px;border-radius:4px}
+.card .img{min-height:60px}
+.steps .card b{display:block;font-size:22px;color:#bbb;line-height:1}
+.list .li{border-bottom:1px solid #e3e3e3;padding:6px 0}
+.menu{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.menu .t{margin:0}
+.phone .menu .links{display:none}
+.phone .menu::after{content:"☰";font-size:16px;color:#666}
+.foot{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;background:#f2f2f2;padding:8px;margin:-4px}
+.phone .foot{grid-template-columns:1fr}
+.full{position:relative}
+.full .img{min-height:260px}
+.phone .full .img{min-height:200px}
+.full .over{position:absolute;bottom:10px;inset-inline-start:10px;background:#fff;padding:6px 8px;border:1px solid #ccc}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.phone .form{grid-template-columns:1fr}
+.field{border-bottom:1.5px solid #999;font-size:12px;color:#888;padding:6px 2px;margin-bottom:6px}
+.center{text-align:center}
+.center .img{min-height:150px}
+.hero{display:flex;flex-direction:column}
+.hero .img{flex:1;min-height:0}
+.hero .split{flex:1;align-items:stretch}
+.hero .split>div:last-child{display:flex;flex-direction:column}
+.hero .split .img{flex:1;min-height:160px}
+.fold{position:absolute;inset-inline:0;height:0;border-top:2px solid #ff7a00;z-index:5;pointer-events:none}
+.fold span{position:absolute;top:-18px;inset-inline-end:4px;font-size:10px;color:#ff7a00;background:#fff;padding:0 4px}
+.notes{margin-top:28px;max-width:90ch;background:#fff;border:1px solid #ddd;border-radius:6px;padding:18px 22px}
+.notes h2{font-size:18px;margin-bottom:8px}
+.notes li{margin-inline-start:18px;margin-bottom:4px}
+</style>
+</head>
+<body>
+<h1>HUSH · וויירפריים</h1>
+<p class="sub">בלוקים אפורים בלבד: מה יש בכל אזור, באיזה סדר, ומה התפקיד שלו (בכתום). בלי צבע ובלי עיצוב. הקו הכתום מסמן את סוף המסך הראשון. מחשב (1440×900) וטלפון (390×844) זה ליד זה.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div class="stage" id="stage"></div>
+<section class="notes">
+  <h2>מה לבדוק</h2>
+  <ul>
+    <li>הסדר של דף הבית הוא שיחה: לאן הגעתי ← מה הבעיה ← איך זה עובד ← הוואו ← ההוכחה ← לאן זה הולך ← כמה גדול ← מי ← איך מתחילים.</li>
+    <li>הכותרות ממוספרות בדציבלים יורדים, מ-96 בבעיה ועד 0 בסבב.</li>
+    <li>הכפתור הראשי מופיע בתפריט, בהירו ובסבב, ובעמוד הטכנולוגיה גם בהירו ובסיום.</li>
+    <li>אין שני אזורים צמודים עם אותו מבנה.</li>
+  </ul>
+</section>
+<script>
+const DATA = /*DATA*/;
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const kind=it=>/^(תמונה|וידאו|איור|image|video)/i.test(it)?"img":/^(כפתור|button)/i.test(it)?"btn":/^(כותרת|title)/i.test(it)?"h":"t";
+function item(it,i){const k=kind(it),label=esc(it.replace(/^[^:]+:\s*/,""));
+  if(k==="img")return `<div class="img"><span>${esc(it)}</span></div>`;
+  if(k==="btn")return `<span class="btn ${i.btn++===0?'first':''}">${label}</span>`;
+  if(k==="h")return `<div class="h">${label}</div>`;
+  if(/^קישורים/.test(it))return `<div class="t links">${label}</div>`;
+  return `<div class="t">${esc(it)}</div>`;}
+function zone(z){
+  const st={btn:0}, items=z.items||[], imgs=items.filter(x=>kind(x)==="img"), rest=items.filter(x=>kind(x)!=="img");
+  const m=x=>item(x,st); let b;
+  switch(z.layout){
+    case "menu":b=`<div class="menu">${items.map(m).join("")}</div>`;break;
+    case "split":b=`<div class="split"><div>${rest.map(m).join("")}</div><div>${(imgs.length?imgs:["תמונה"]).map(m).join("")}</div></div>`;break;
+    case "giant":b=`${rest.slice(0,1).map(m).join("")}<div>${rest.slice(1).map(m).join("")}</div>${imgs.map(m).join("")}`;break;
+    case "full":b=`<div class="full">${imgs.map(m).join("")}<div class="over">${rest.map(m).join("")}</div></div>`;break;
+    case "cards":b=`<div class="cards">${items.map(x=>`<div class="card">${m(x)}</div>`).join("")}</div>`;break;
+    case "steps":b=`<div class="cards steps">${items.map((x,n)=>`<div class="card"><b>${n+1}</b>${m(x)}</div>`).join("")}</div>`;break;
+    case "list":b=`<div class="list">${items.map(x=>`<div class="li">${m(x)}</div>`).join("")}</div>`;break;
+    case "form":{const f=rest.filter(x=>kind(x)==="t"&&!/^משפט/.test(x)),o=rest.filter(x=>!f.includes(x));
+      b=`<div class="form"><div>${o.filter(x=>kind(x)!=="btn").map(m).join("")}</div><div>${f.map(x=>`<div class="field">${esc(x)}</div>`).join("")}${o.filter(x=>kind(x)==="btn").map(m).join("")}</div></div>`;break;}
+    case "foot":b=`<div class="foot">${items.map(m).join("")}</div>`;break;
+    default:b=`<div class="center">${items.map(m).join("")}</div>`;
+  }
+  return `<div class="zone L-${z.layout}${z.hero?' hero':''}" title="${esc(z.role)}"><div class="zname"><b>${esc(z.name)}</b><span>${esc(z.layout)}</span></div>${z.role?`<span class="role">${esc(z.role)}</span>`:""}${b}</div>`;
+}
+function render(p){
+  const frame=(cls,vw,vh,label)=>`<div class="dev"><b>${label}</b><div class="frame ${cls}" data-vw="${vw}" data-vh="${vh}">${p.zones.map(zone).join("")}</div></div>`;
+  document.getElementById("stage").innerHTML=frame("desk",1440,900,"מחשב · 1440")+frame("phone",390,844,"טלפון · 390");
+  // ההירו בגובה מסך אחד: תפריט + הירו = גובה המסך בקנה מידה
+  document.querySelectorAll(".frame").forEach(f=>{
+    const h=f.clientWidth*(+f.dataset.vh)/(+f.dataset.vw);
+    const menu=f.querySelector(".zone.L-menu"), hero=f.querySelector(".zone.hero");
+    if(hero){const want=h-(menu?menu.offsetHeight:0)-(f.classList.contains("phone")?6:0);
+      hero.style.minHeight=Math.max(want,0)+"px";
+      if(hero.scrollHeight>want+2)hero.style.outline="2px solid red";}
+    f.insertAdjacentHTML("beforeend",`<div class="fold" style="top:${h}px"><span>סוף המסך הראשון</span></div>`);
+  });
+}
+const tabs=document.getElementById("tabs");
+DATA.pages.forEach((p,i)=>{const b=document.createElement("button");b.role="tab";b.textContent=`${p.name}  ${p.path||""}`;
+  b.onclick=()=>{[...tabs.children].forEach(x=>x.setAttribute("aria-selected","false"));b.setAttribute("aria-selected","true");render(p)};tabs.appendChild(b)});
+tabs.children[0].click();
+addEventListener("resize",()=>tabs.querySelector("[aria-selected=true]").click());
+</script>
+</body>
+</html>
